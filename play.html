@@ -11,7 +11,7 @@
             padding: 0;
             width: 100%;
             height: 100%;
-            background-color: #000;
+            background-color: #1e1e1e; /* 统一深色背景 */
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
@@ -21,12 +21,12 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 1280px;
-            height: 960px;
+            width: 1024px; /* 调整为精确包裹内容 */
+            height: 768px;
             transform-origin: center center;
             transform: translate(-50%, -50%);
             box-shadow: 0 0 50px rgba(0,0,0,0.8);
-            background: #fff;
+            background: #fff; /* 恢复白色背景，满足切换时的白底需求 */
             transition: opacity 0.5s ease;
         }
 
@@ -35,6 +35,12 @@
             height: 100%;
             border: none;
             display: block;
+            transition: opacity 0.4s ease;
+            opacity: 1;
+        }
+
+        iframe.fade-out {
+            opacity: 0;
         }
 
         /* 控制栏 */
@@ -184,12 +190,17 @@
     </div>
 
     <script>
-        const totalPages = 11;
+        const totalPages = 10;
         let currentPage = 1;
         const iframe = document.getElementById('content-frame');
         const stage = document.getElementById('stage');
         const pageIndicator = document.getElementById('current-page');
         const overlay = document.getElementById('start-overlay');
+        
+        // 监听 iframe 加载完成，淡入显示
+        iframe.onload = function() {
+            iframe.classList.remove('fade-out');
+        };
         
         // 初始化页面
         function loadPage(page) {
@@ -197,8 +208,15 @@
             if (page > totalPages) page = totalPages;
             
             currentPage = page;
-            iframe.src = `${currentPage}.html`;
-            pageIndicator.textContent = currentPage;
+            
+            // 添加淡出效果
+            iframe.classList.add('fade-out');
+            
+            // 等待淡出动画完成后切换内容
+            setTimeout(() => {
+                iframe.src = `${currentPage}.html`;
+                pageIndicator.textContent = currentPage;
+            }, 400); // 对应 CSS transition 时间
             
             // 预加载下一页（简单的浏览器缓存机制）
             if (currentPage < totalPages) {
