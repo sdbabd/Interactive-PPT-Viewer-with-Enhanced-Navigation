@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的白鸽 - ppt播放</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 播放容器，用于居中和缩放 iframe */
+        #stage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 1024px;
+            height: 768px;
+            transform-origin: center center;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            background: #fff;
+            transition: opacity 0.5s ease;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* 控制栏 */
+        #controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(44, 62, 80, 0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            transition: opacity 0.3s, transform 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* 鼠标不动时隐藏控制栏 */
+        body.idle #controls {
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+            pointer-events: none;
+        }
+
+        .btn {
+            background: none;
+            border: none;
+            color: #ecf0f1;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .page-indicator {
+            color: #ecf0f1;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            min-width: 60px;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* 点击覆盖层（开始屏幕） */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.5s;
+        }
+
+        #start-overlay h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        #start-overlay p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        /* 隐形点击区域，用于翻页 */
+        .click-zone {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 15%; /* 左右各15%区域用于点击翻页 */
+            z-index: 500;
+            cursor: pointer;
+        }
+        .click-prev { left: 0; }
+        .click-next { right: 0; }
+        
+        /* 鼠标悬停在翻页区时显示提示箭头 (可选，暂不加，保持简洁) */
+
+    </style>
+</head>
+<body>
+
+    <!-- 开始覆盖层 -->
+    <div id="start-overlay" onclick="startPresentation()">
+        <h1>我的白鸽</h1>
+        <p><i class="fas fa-play"></i> 点击屏幕开始全屏播放</p>
+    </div>
+
+    <!-- 舞台容器 -->
+    <div id="stage">
+        <iframe id="content-frame" src="" scrolling="no"></iframe>
+    </div>
+    
+    <!-- 左右点击翻页区 -->
+    <div class="click-zone click-prev" onclick="prevPage()" title="上一页"></div>
+    <div class="click-zone click-next" onclick="nextPage()" title="下一页"></div>
+
+    <!-- 底部控制栏 -->
+    <div id="controls">
+        <button class="btn" onclick="prevPage()" title="上一页"><i class="fas fa-chevron-left"></i></button>
+        <div class="page-indicator"><span id="current-page">1</span> / 11</div>
+        <button class="btn" onclick="nextPage()" title="下一页"><i class="fas fa-chevron-right"></i></button>
+        <div style="width: 1px; background: rgba(255,255,255,0.2); margin: 0 10px;"></div>
+        <button class="btn" onclick="toggleFullscreen()" title="切换全屏"><i class="fas fa-expand"></i></button>
+    </div>
+
+    <script>
+        const totalPages = 11;
+        let currentPage = 1;
+        const iframe = document.getElementById('content-frame');
+        const stage = document.getElementById('stage');
+        const pageIndicator = document.getElementById('current-page');
+        const overlay = document.getElementById('start-overlay');
+        
+        // 初始化页面
+        function loadPage(page) {
+            if (page < 1) page = 1;
+            if (page > totalPages) page = totalPages;
+            
+            currentPage = page;
+            iframe.src = `${currentPage}.html`;
+            pageIndicator.textContent = currentPage;
+            
+            // 预加载下一页（简单的浏览器缓存机制）
+            if (currentPage < totalPages) {
+                const img = new Image();
+                // 这里的预加载只能加载图片资源，对于HTML预加载效果有限，
+                // 真正的无缝可能需要双iframe切换，但对于简单课件，单iframe通常足够快。
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                loadPage(currentPage + 1);
+            } else {
+                // 已经是最后一页
+                // 可以加一个提示或者循环回第一页，这里暂不操作
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                loadPage(currentPage - 1);
+            }
+        }
+
+        // 开始播放
+        function startPresentation() {
+            loadPage(1);
+            toggleFullscreen();
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 500);
+        }
+
+        // 全屏切换
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // 窗口缩放适配
+        function resizeStage() {
+            const targetW = 1024;
+            const targetH = 768;
+            const winW = window.innerWidth;
+            const winH = window.innerHeight;
+            
+            // 计算缩放比例
+            const scaleX = winW / targetW;
+            const scaleY = winH / targetH;
+            const scale = Math.min(scaleX, scaleY); // 保持宽高比
+            
+            // 应用缩放
+            // 注意：translate(-50%, -50%) 已经在 CSS 中定义用于居中
+            // 我们只需要添加 scale 变换
+            stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        }
+
+        // 监听键盘
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                nextPage();
+            } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+                prevPage();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            }
+        });
+
+        // 监听窗口大小改变
+        window.addEventListener('resize', resizeStage);
+        
+        // 初始一次缩放计算
+        resizeStage();
+        
+        // 鼠标闲置检测（隐藏控制栏）
+        let idleTimer;
+        document.addEventListener('mousemove', () => {
+            document.body.classList.remove('idle');
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(() => {
+                document.body.classList.add('idle');
+            }, 3000); // 3秒无操作隐藏
+        });
+
+    </script>
+</body>
+</html>
