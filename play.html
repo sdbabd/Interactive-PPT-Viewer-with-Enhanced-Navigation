@@ -154,14 +154,72 @@
 
         #start-overlay h1 {
             font-size: 3rem;
-            margin-bottom: 20px;
+            margin-bottom: 40px;
             font-weight: 300;
         }
 
-        #start-overlay p {
+        #start-overlay .instructions {
+            max-width: 800px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        #start-overlay .instruction-item {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        #start-overlay .instruction-item i {
+            margin: 0 10px;
+            color: #3498db;
+        }
+
+        #start-overlay .start-hint {
+            position: absolute;
+            bottom: 190px;
             font-size: 1.2rem;
             opacity: 0.8;
             animation: pulse 2s infinite;
+        }
+
+        #start-overlay .visual-hint {
+            position: absolute;
+            width: 15%;
+            height: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 2px dashed rgba(52, 152, 219, 0.5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: rgba(52, 152, 219, 0.7);
+        }
+
+        #start-overlay .visual-hint.left {
+            left: 50px;
+        }
+
+        #start-overlay .visual-hint.right {
+            right: 50px;
+        }
+
+        #start-overlay .bottom-menu-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 60px;
+            border: 2px dashed rgba(52, 152, 219, 0.5);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(52, 152, 219, 0.7);
+            font-size: 0.9rem;
         }
 
         @keyframes pulse {
@@ -186,12 +244,47 @@
 
     </style>
 </head>
-<body>
+<body tabindex="-1" onfocus="this.blur()">
 
     <!-- 开始覆盖层 -->
     <div id="start-overlay" onclick="startPresentation()">
         <h1>我的白鸽</h1>
-        <p><i class="fas fa-play"></i> 点击屏幕开始全屏播放</p>
+
+        <div class="instructions">
+            <div class="instruction-item">
+                <i class="fas fa-hand-pointer"></i>
+                左右点击切换：屏幕左侧15%区域点击上一页，右侧15%区域点击下一页
+            </div>
+            <div class="instruction-item">
+                <i class="fas fa-arrows-alt-h"></i>
+                键盘操作：使用方向键←→或空格键/回车键切换页面
+            </div>
+            <div class="instruction-item">
+                <i class="fas fa-menu"></i>
+                底部菜单：将鼠标移至屏幕底部边缘，控制栏会自动升起
+            </div>
+            <div class="instruction-item">
+                <i class="fas fa-expand"></i>
+                全屏模式：按F键或点击底部菜单的全屏按钮切换
+            </div>
+        </div>
+
+        <!-- 左右点击区域视觉提示 -->
+        <div class="visual-hint left">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+        <div class="visual-hint right">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <!-- 底部菜单提示 -->
+        <div class="bottom-menu-hint">
+            鼠标移至此处显示控制栏
+        </div>
+
+        <div class="start-hint">
+            <i class="fas fa-play"></i> 点击屏幕任意位置开始播放
+        </div>
     </div>
 
     <!-- 舞台容器 -->
@@ -216,6 +309,20 @@
     </div>
 
     <script>
+        // 等待页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移除页面焦点，避免光标显示
+            document.body.blur();
+            window.focus();
+
+            // 阻止页面获得焦点
+            document.addEventListener('focus', function(e) {
+                if (e.target === document.body) {
+                    e.target.blur();
+                }
+            }, true);
+        });
+
         const totalPages = 10;
         let currentPage = 1;
         const iframe = document.getElementById('content-frame');
