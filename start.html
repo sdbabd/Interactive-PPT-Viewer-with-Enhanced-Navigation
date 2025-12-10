@@ -425,7 +425,7 @@
             
             // 等待淡出动画完成后切换内容
             setTimeout(() => {
-                iframe.src = `${currentPage}.html`;
+                iframe.src = `html/${currentPage}.html`;
                 pageIndicator.textContent = currentPage;
             }, 400); // 对应 CSS transition 时间
             
