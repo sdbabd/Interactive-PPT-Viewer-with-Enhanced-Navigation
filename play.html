@@ -233,77 +233,88 @@
             position: absolute;
             top: 0;
             height: 100%;
-            width: 5%; /* 左右各5%区域用于点击翻页 */
+            width: 8%; /* 稍微加宽一点，方便点击 */
             z-index: 500;
             cursor: pointer;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .click-prev { left: 0; }
         .click-next { right: 0; }
 
-        /* 翻页区域悬停时的箭头提示 */
+        .click-zone:hover {
+            /* 移除统一背景，在具体的左右类中定义渐变 */
+            background: none;
+        }
+
+        /* 左侧区域渐变：从左侧黑色(非常淡)渐变到右侧透明，过渡更平滑 */
+        .click-prev:hover {
+            background: linear-gradient(to right, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.05) 60%, rgba(0,0,0,0) 100%);
+        }
+
+        /* 右侧区域渐变：从右侧黑色(非常淡)渐变到左侧透明，过渡更平滑 */
+        .click-next:hover {
+            background: linear-gradient(to left, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.05) 60%, rgba(0,0,0,0) 100%);
+        }
+
+        /* 翻页区域悬停时的箭头提示 - 重构为大箭头样式 */
         .click-zone::before {
             font-family: 'Font Awesome 6 Free';
             font-weight: 900;
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, rgba(52, 152, 219, 0.95), rgba(41, 128, 185, 0.95));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
+            font-size: 100px; /* 字体非常大 */
+            color: rgba(255, 255, 255, 0.2); /* 默认半透明 */
+            opacity: 0; /* 默认隐藏 */
+            transform: scaleY(2); /* 纵向拉长 */
             transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             pointer-events: none;
-            font-size: 32px;
-            color: white;
-            box-shadow: 0 4px 20px rgba(52, 152, 219, 0.4);
-            backdrop-filter: blur(10px);
+            /* 移除之前的圆底样式 */
+            background: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            position: absolute; /* 改回 absolute 以便精确控制靠边位置 */
+            top: 50%; /* 垂直居中 */
+            /* 移除 margin-top，完全依赖 transform: translateY(-50%) 进行居中 */
+            margin-top: 0; 
+            line-height: 1; /* 确保行高不会影响高度计算 */
         }
 
+        /* 针对不同方向的图标微调 - 更加靠边 */
         .click-prev::before {
             content: '\f104'; /* FontAwesome angle-left */
-            left: 10px;
+            left: 30px; /* 紧贴左边 */
+            transform: translateY(-50%) scaleY(2); /* 垂直居中 + 拉长 */
         }
 
         .click-next::before {
             content: '\f105'; /* FontAwesome angle-right */
-            right: 10px;
+            right: 30px; /* 紧贴右边 */
+            transform: translateY(-50%) scaleY(2); /* 垂直居中 + 拉长 */
         }
 
         .click-zone:hover::before {
-            opacity: 1;
-            transform: translateY(-50%) scale(1.1);
-            box-shadow: 0 6px 30px rgba(52, 152, 219, 0.6);
+            opacity: 0.8; /* 悬停时变亮 */
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* 添加阴影增加层次感 */
+            /* 保持垂直居中，同时添加悬停时的放大效果 */
+            /* 注意：因为 scale 是乘法，这里重新定义 transform */
+        }
+        
+        .click-prev:hover::before {
+             transform: translateY(-50%) scaleY(2.2) scaleX(1.1) translateX(-5px); /* 稍微向左动一点点 */
         }
 
-        /* 添加额外的光晕效果 */
+        .click-next:hover::before {
+             transform: translateY(-50%) scaleY(2.2) scaleX(1.1) translateX(5px); /* 稍微向右动一点点 */
+        }
+
+        /* 移除之前的光晕效果，保持简洁的大箭头风格 */
         .click-zone::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(52, 152, 219, 0.2) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .click-prev::after {
-            left: 0;
-        }
-
-        .click-next::after {
-            right: 0;
-        }
-
-        .click-zone:hover::after {
-            opacity: 1;
+            display: none;
         }
 
     </style>
@@ -312,12 +323,12 @@
 
     <!-- 开始覆盖层 -->
     <div id="start-overlay" onclick="startPresentation()">
-        <h1>我的白鸽</h1>
+        <h1>我的白鸽 - 教学课件</h1>
 
         <div class="instructions">
             <div class="instruction-item">
                 <i class="fas fa-hand-pointer"></i>
-                左右点击切换：屏幕左侧5%区域点击上一页，右侧5%区域点击下一页
+                左右点击切换：屏幕左侧边缘区域点击上一页，右侧边缘区域点击下一页
             </div>
             <div class="instruction-item">
                 <i class="fas fa-arrows-alt-h"></i>
