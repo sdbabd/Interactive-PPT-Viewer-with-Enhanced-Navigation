@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的白鸽 - 寓意解读</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Zhi+Mang+Xing&display=swap');
+
+        /* --- 核心变量 (保持一致) --- */
+        :root {
+            --primary-dark: #2c3e50;
+            --accent-blue: #3498db;
+            --accent-gold: #d4af37;
+            --text-grey: #636e72;
+            --paper-bg: #fdfdfd; /* 纯净纸白 */
+            --bg-texture: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1e1e1e;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Serif SC', serif;
+            overflow: hidden;
+        }
+
+        /* --- PPT 容器 4:3 --- */
+        .slide-container {
+            width: 1024px;
+            height: 768px;
+            background-color: var(--paper-bg);
+            background-image: var(--bg-texture);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 顶部导航 (一致) --- */
+        .top-nav {
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 20;
+        }
+
+        .nav-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .nav-title i { color: var(--accent-blue); margin-right: 8px; }
+
+        .nav-step {
+            font-family: 'Zhi Mang Xing', cursive;
+            font-size: 1.8rem;
+            color: var(--text-grey);
+            opacity: 0.7;
+        }
+
+        /* --- 主内容布局 --- */
+        .content-split {
+            flex: 1;
+            display: flex;
+            padding: 40px 60px;
+            gap: 40px;
+            overflow: hidden;
+        }
+
+        /* 左侧：原文片段流 */
+        .source-column {
+            flex: 1.3;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto; /* 允许内容过多时微调 */
+            padding-right: 10px;
+        }
+
+        /* 原文卡片 */
+        .text-card {
+            background: #fff;
+            border-left: 4px solid #ddd;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: relative;
+            transition: all 0.3s;
+            animation: slideInRight 0.8s ease-out backwards;
+        }
+        
+        .text-card:hover {
+            border-left-color: var(--accent-blue);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .para-label {
+            font-size: 0.8rem;
+            color: #b2bec3;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .quote-content {
+            font-size: 1rem;
+            color: #2d3436;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* 重点词高亮 */
+        .hl-blue { color: var(--accent-blue); font-weight: bold; }
+        .hl-gold { background: rgba(241, 196, 15, 0.15); padding: 0 4px; color: #d35400; }
+        
+        /* 第16段的特殊排版 */
+        .contrast-list {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #636e72;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .contrast-item { margin-bottom: 5px; display: flex; align-items: center; }
+        .contrast-item i { margin-right: 8px; color: #bdc3c7; font-size: 0.8rem; }
+        
+        .final-contrast {
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            border-top: 1px dashed #ddd;
+            padding-top: 8px;
+        }
+
+        /* 右侧：寓意解读面板 */
+        .insight-column {
+            flex: 0.8;
+            display: flex;
+            align-items: center;
+        }
+
+        .insight-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(52, 152, 219, 0.1);
+            position: relative;
+            animation: fadeIn 1.5s ease-out 0.5s backwards;
+        }
+
+        /* 装饰角标 */
+        .corner-mark {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--accent-gold);
+            color: #fff;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        .insight-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-family: 'Zhi Mang Xing', cursive;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .insight-text {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .insight-highlight {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        /* 装饰背景字 */
+        .bg-word {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 12rem;
+            font-family: 'Zhi Mang Xing', cursive;
+            color: rgba(0,0,0,0.03);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* 动画 */
+        .d1 { animation-delay: 0.2s; }
+        .d2 { animation-delay: 0.4s; }
+        .d3 { animation-delay: 0.6s; }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- 装饰背景字 -->
+        <div class="bg-word">圣洁</div>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-title">
+                <i class="fa-solid fa-book-open-reader"></i> 活动五：解读寓意
+            </div>
+            <div class="nav-step">由物及理</div>
+        </nav>
+
+        <div class="content-split">
+            
+            <!-- 左侧：原文片段 -->
+            <div class="source-column">
+                
+                <!-- 片段 1 -->
+                <div class="text-card d1">
+                    <span class="para-label">第 1 段 · 初见</span>
+                    <p class="quote-content">
+                        顺路都要放飞自己的鸽子。<br>
+                        我禁不住问：“有白色的没有？<span class="hl-blue">纯白的</span>？”
+                    </p>
+                </div>
+
+                <!-- 片段 2 -->
+                <div class="text-card d2">
+                    <span class="para-label">第 3 段 · 联想</span>
+                    <p class="quote-content">
+                        我想到能有一对白色的鸽子，<br>
+                        心里便生出一缕<span class="hl-blue">温情</span>一方<span class="hl-blue">圣洁</span>。
+                    </p>
+                </div>
+
+                <!-- 片段 3 (重点) -->
+                <div class="text-card d3" style="border-left-color: var(--accent-gold);">
+                    <span class="para-label" style="color: var(--accent-gold);">第 16 段 · 震颤与感悟</span>
+                    <p class="quote-content">
+                        幼鸽自身的<span class="hl-gold">本真之美</span>，直教我心灵震颤，甚至畏怯。
+                    </p>
+                    <div class="contrast-list">
+                        <div class="contrast-item"><i class="fa-solid fa-xmark"></i> 人可以直面威胁...</div>
+                        <div class="contrast-item"><i class="fa-solid fa-xmark"></i> 可以蔑视阴谋...</div>
+                        <div class="contrast-item"><i class="fa-solid fa-xmark"></i> 可以踩过肮脏的泥泞...</div>
+                        <div class="contrast-item"><i class="fa-solid fa-xmark"></i> 可以对丑恶闭上眼睛...</div>
+                        <div class="final-contrast">
+                            <i class="fa-solid fa-check" style="color: var(--accent-blue);"></i> 
+                            然而在面对<span class="hl-blue">美的精灵</span>时却是一种怯弱。
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 右侧：寓意解读 -->
+            <div class="insight-column">
+                <div class="insight-card">
+                    <div class="corner-mark">核心寓意</div>
+                    <h3 class="insight-title">
+                        <i class="fa-solid fa-feather-pointed" style="margin-right:10px;"></i>
+                        白鸽的象征意义
+                    </h3>
+                    
+                    <p class="insight-text">
+                        白鸽不仅团结和睦，更具有<strong>高洁的品质</strong>。
+                        <br><br>
+                        对于正困于寂寞的作者而言，白鸽带来了心灵的<strong>温情与圣洁</strong>。当他凝视白色幼鸽时，感受到的是一种<span class="insight-highlight">神圣而纯洁的生命本真之美</span>。
+                        <br><br>
+                        <i class="fa-solid fa-quote-left" style="color:#ddd; margin-right:5px;"></i>
+                        作者借白鸽表达了朴素的价值观：<strong>自然的美才是真实的美，是最有力量、最震撼人心的美。</strong>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

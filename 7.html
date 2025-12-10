@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的白鸽 - 题目解读</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Ma+Shan+Zheng&display=swap');
+
+        /* --- 核心变量 (保持一致) --- */
+        :root {
+            --primary-dark: #2c3e50;
+            --accent-blue: #3498db;
+            --accent-gold: #d4af37;
+            --accent-red: #c0392b;
+            --text-grey: #636e72;
+            --paper-bg: #fdfdfd;
+            --bg-texture: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1e1e1e;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Serif SC', serif;
+            overflow: hidden;
+        }
+
+        /* --- PPT 容器 4:3 --- */
+        .slide-container {
+            width: 1024px;
+            height: 768px;
+            background-color: var(--paper-bg);
+            background-image: var(--bg-texture);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 顶部导航 --- */
+        .top-nav {
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 20;
+        }
+
+        .nav-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .nav-title i { color: var(--accent-blue); margin-right: 8px; }
+
+        .nav-step {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.8rem;
+            color: var(--text-grey);
+            opacity: 0.7;
+        }
+
+        /* --- 主内容布局 --- */
+        .content-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            padding: 50px 70px;
+            align-items: center;
+        }
+
+        /* 左侧：互动过程 (Step Cards) */
+        .process-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+        }
+
+        /* 连接线 */
+        .process-section::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 20px;
+            bottom: 20px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-blue), #ddd);
+            z-index: 0;
+        }
+
+        .step-card {
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+            transform: translateX(-20px);
+            opacity: 0;
+            animation: slideInLeft 0.8s ease-out forwards;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateX(-15px);
+        }
+
+        .s1 { animation-delay: 0.2s; }
+        .s2 { animation-delay: 0.5s; }
+        .s3 { animation-delay: 0.8s; }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 2px solid #fff;
+        }
+
+        .step-content h4 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .step-content p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* 右侧：解读标题 (Focus Area) */
+        .focus-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px dashed var(--accent-gold);
+            padding: 40px;
+            border-radius: 12px;
+            position: relative;
+            animation: fadeIn 1.5s ease-out 1s backwards;
+        }
+
+        .big-title {
+            font-size: 3.5rem;
+            font-family: 'Ma Shan Zheng', cursive;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 rgba(255,255,255,1);
+        }
+        
+        .big-title span {
+            color: var(--accent-red); /* 强调“我的” */
+            position: relative;
+        }
+        
+        /* 强调点 */
+        .big-title span::after {
+            content: '•';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent-red);
+            font-size: 1.5rem;
+        }
+
+        .analysis-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #2c3e50;
+            text-align: justify;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .keyword-box {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .keyword {
+            font-size: 0.9rem;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(192, 57, 43, 0.1);
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 装饰：印章 */
+        .stamp {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--accent-red);
+            border-radius: 8px;
+            color: var(--accent-red);
+            font-family: 'Ma Shan Zheng', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transform: rotate(15deg);
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* 动画定义 */
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-title">
+                <i class="fa-solid fa-magnifying-glass-chart"></i> 活动六：解读题目
+            </div>
+            <div class="nav-step">深层情感</div>
+        </nav>
+
+        <div class="content-grid">
+            
+            <!-- 左侧：相处过程 -->
+            <section class="process-section">
+                <!-- 步骤 1 -->
+                <div class="step-card s1">
+                    <div class="step-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>建立信任</h4>
+                        <p>精心喂养老白鸽，从陌生到熟悉，逐渐成为亲密的伙伴。</p>
+                    </div>
+                </div>
+
+                <!-- 步骤 2 -->
+                <div class="step-card s2">
+                    <div class="step-icon">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>呵护成长</h4>
+                        <p>悉心照顾初生丑陋的小鸽，激励胆怯的幼鸽试飞，为它们的成长而感动。</p>
+                    </div>
+                </div>
+
+                <!-- 步骤 3 -->
+                <div class="step-card s3">
+                    <div class="step-icon">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>相伴故土</h4>
+                        <p>看着自己喂养的两代白鸽，飞翔在家乡的山川原坡之上。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧：解读“我的” -->
+            <section class="focus-section">
+                <!-- 印章装饰 -->
+                <div class="stamp">亲密<br>关系</div>
+
+                <!-- 核心标题展示 -->
+                <h1 class="big-title"><span>我的</span>白鸽</h1>
+                
+                <!-- 解析文本 -->
+                <div class="analysis-text">
+                    <p>
+                        “我的”不仅仅是所有权的表达，更是一种情感的归属。
+                        <br><br>
+                        在日复一日的喂养与陪伴中，作者与两代白鸽建立了深厚的<strong>亲密关系</strong>。看到它们飞翔，作者忍不住用亲昵的口吻称呼它们，内心充满了：
+                    </p>
+                </div>
+
+                <!-- 情感关键词 -->
+                <div class="keyword-box">
+                    <span class="keyword"><i class="fa-regular fa-face-smile"></i> 幸福</span>
+                    <span class="keyword"><i class="fa-solid fa-medal"></i> 自豪</span>
+                    <span class="keyword"><i class="fa-solid fa-heart"></i> 亲昵</span>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+</body>
+</html>

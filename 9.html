@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的白鸽 - 结尾升华</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700;900&family=Ma+Shan+Zheng&display=swap');
+
+        /* --- 核心变量 (保持一致) --- */
+        :root {
+            --primary-dark: #2c3e50;
+            --accent-blue: #3498db;  /* 代表白鸽/天空 */
+            --accent-earth: #8d6e63; /* 代表故土/历史 - 新增的大地色系 */
+            --accent-gold: #f1c40f;
+            --paper-bg: #fdfdfd;
+            --bg-texture: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1e1e1e;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Serif SC', serif;
+            overflow: hidden;
+        }
+
+        /* --- PPT 容器 4:3 --- */
+        .slide-container {
+            width: 1024px;
+            height: 768px;
+            background-color: var(--paper-bg);
+            background-image: var(--bg-texture);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 顶部导航 --- */
+        .top-nav {
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 20;
+        }
+
+        .nav-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .nav-title i { color: var(--accent-earth); margin-right: 8px; }
+
+        .nav-step {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.8rem;
+            color: #636e72;
+            opacity: 0.7;
+        }
+
+        /* --- 背景意境 --- */
+        .scenery-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* 上部：天空与飞鸟 */
+        .sky-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to bottom, rgba(52, 152, 219, 0.05), transparent);
+        }
+
+        /* 下部：山峦剪影 */
+        .earth-area {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background-image: url('https://images.unsplash.com/photo-1542354519-72b8d60c4973?q=80&w=1500&auto=format&fit=crop'); /* 抽象山脉肌理 */
+            background-size: cover;
+            mask-image: linear-gradient(to top, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to top, black 50%, transparent 100%);
+            opacity: 0.15;
+            filter: sepia(50%) grayscale(50%);
+        }
+
+        /* --- 主内容：叙事流 --- */
+        .narrative-flow {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 80px;
+            z-index: 10;
+            gap: 40px;
+        }
+
+        /* 左侧：视觉意象柱 */
+        .visual-pillar {
+            width: 60px;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .vp-line {
+            position: absolute;
+            top: 30px;
+            bottom: 30px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-earth));
+            z-index: -1;
+        }
+
+        .vp-icon {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            z-index: 2;
+        }
+
+        /* 右侧：文字卡片流 */
+        .text-stream {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* 卡片样式 */
+        .flow-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+            transform: translateX(20px);
+            opacity: 0;
+            animation: slideInRight 0.8s ease-out forwards;
+            border-left: 4px solid transparent;
+        }
+
+        .fc-top { 
+            border-left-color: var(--accent-blue); 
+            animation-delay: 0.3s; 
+        }
+        .fc-mid { 
+            border-left-color: var(--accent-earth); 
+            animation-delay: 0.6s; 
+        }
+        .fc-bot { 
+            border-left-color: var(--accent-gold); 
+            background: linear-gradient(to right, #fff, #fffdf0);
+            animation-delay: 0.9s; 
+            border: 1px solid var(--accent-gold);
+        }
+
+        .card-label {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        .card-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--primary-dark);
+            text-align: justify;
+        }
+
+        /* 高亮文字 */
+        .hl-sky { color: var(--accent-blue); font-weight: bold; }
+        .hl-earth { color: var(--accent-earth); font-weight: bold; }
+        .hl-emotion { 
+            color: #c0392b; 
+            font-weight: bold; 
+            font-size: 1.4rem;
+            font-family: 'Ma Shan Zheng', cursive;
+            margin-left: 10px;
+        }
+
+        /* 连接词动画 */
+        .connector-word {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+            font-style: italic;
+            margin: -15px 0;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.2s forwards;
+        }
+
+        /* 动画定义 */
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- 背景层：天地交融 -->
+        <div class="scenery-layer">
+            <div class="sky-area"></div>
+            <div class="earth-area"></div>
+        </div>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-title">
+                <i class="fa-solid fa-flag"></i> 活动八：结尾叙事批注
+            </div>
+            <div class="nav-step">情感升华</div>
+        </nav>
+
+        <div class="narrative-flow">
+            
+            <!-- 左侧：视觉轴 (天 - 人 - 地) -->
+            <div class="visual-pillar">
+                <div class="vp-line"></div>
+                
+                <div class="vp-icon" style="color: var(--accent-blue);">
+                    <i class="fa-solid fa-dove"></i>
+                </div>
+                
+                <div class="vp-icon" style="color: var(--primary-dark);">
+                    <i class="fa-solid fa-person-walking"></i>
+                </div>
+                
+                <div class="vp-icon" style="color: var(--accent-earth);">
+                    <i class="fa-solid fa-mountain"></i>
+                </div>
+            </div>
+
+            <!-- 右侧：叙事解析流 -->
+            <div class="text-stream">
+
+                <!-- 1. 眼前之景 (天) -->
+                <div class="flow-card fc-top">
+                    <span class="card-label">所见 · 眼前之景</span>
+                    <p class="card-content">
+                        飞过的是自己喂养长大的<span class="hl-sky">美丽白鸽</span>，它掠过家乡的山水田园。
+                        <br><span style="font-size:0.9rem; color:#888;">（一种新的、美丽的生命）</span>
+                    </p>
+                </div>
+
+                <div class="connector-word">连接着</div>
+
+                <!-- 2. 脚下之土 (地) -->
+                <div class="flow-card fc-mid">
+                    <span class="card-label">所思 · 脚下之土</span>
+                    <p class="card-content">
+                        想着脚下是哺育自己的<span class="hl-earth">厚重故土</span>，这是充满历史感的土地。
+                        <br><span style="font-size:0.9rem; color:#888;">（历史的厚重与沧桑）</span>
+                    </p>
+                </div>
+
+                <div class="connector-word">涌上心头</div>
+
+                <!-- 3. 心中之情 (升华) -->
+                <div class="flow-card fc-bot">
+                    <span class="card-label" style="color:var(--accent-gold)">所感 · 生命体验</span>
+                    <p class="card-content" style="font-size: 1.2rem;">
+                        当“新生的美”连接了“厚重的历史”，
+                        眼前的一切变得多么富有：
+                        <br>
+                        <span class="hl-emotion">希望与生机！</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

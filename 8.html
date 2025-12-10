@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的白鸽 - 深层影响</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Zhi+Mang+Xing&display=swap');
+
+        /* --- 核心变量 (严格保持一致) --- */
+        :root {
+            --primary-dark: #2c3e50;
+            --accent-blue: #3498db;
+            --accent-gold: #f1c40f;
+            --accent-ink: #34495e;
+            --accent-warm: #e67e22;
+            --paper-bg: #fdfdfd;
+            --bg-texture: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1e1e1e;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Serif SC', serif;
+            overflow: hidden;
+        }
+
+        /* --- PPT 容器 4:3 --- */
+        .slide-container {
+            width: 1024px;
+            height: 768px;
+            background-color: var(--paper-bg);
+            background-image: var(--bg-texture);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 顶部导航 --- */
+        .top-nav {
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 20;
+        }
+
+        .nav-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .nav-title i { color: var(--accent-blue); margin-right: 8px; }
+
+        .nav-step {
+            font-family: 'Zhi Mang Xing', cursive;
+            font-size: 1.8rem;
+            color: #636e72;
+            opacity: 0.7;
+        }
+
+        /* --- 装饰背景 --- */
+        .ink-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- 主内容区：矩阵布局 --- */
+        .matrix-container {
+            flex: 1;
+            padding: 40px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr 1fr;
+            gap: 25px;
+            z-index: 10;
+        }
+
+        /* 标题区 */
+        .header-section {
+            grid-column: span 2;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .main-head {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+        .main-head span { color: var(--accent-blue); }
+
+        .sub-head {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        /* 卡片通用样式 */
+        .impact-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            animation: cardPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+
+        /* 不同的主题色边框 */
+        .card-life { border-left: 5px solid var(--accent-warm); animation-delay: 0.2s; }
+        .card-mind { border-left: 5px solid var(--accent-blue); animation-delay: 0.4s; }
+        .card-write { border-left: 5px solid var(--accent-ink); animation-delay: 0.6s; }
+        .card-soul { border-left: 5px solid var(--accent-gold); animation-delay: 0.8s; }
+
+        /* 卡片内容 */
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        
+        .c-life .icon-box { background: var(--accent-warm); }
+        .c-mind .icon-box { background: var(--accent-blue); }
+        .c-write .icon-box { background: var(--accent-ink); }
+        .c-soul .icon-box { background: var(--accent-gold); }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* 强调文字 */
+        .highlight {
+            font-weight: bold;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+
+        /* 箭头连接符 */
+        .arrow-connect {
+            display: block;
+            margin: 5px 0;
+            color: #bdc3c7;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        /* 动画定义 */
+        @keyframes cardPop {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- 装饰背景 -->
+        <div class="ink-bg"></div>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-title">
+                <i class="fa-solid fa-pen-nib"></i> 活动七：良友与灵感
+            </div>
+            <div class="nav-step">白鸽的影响</div>
+        </nav>
+
+        <div class="matrix-container">
+            
+            <!-- 头部标题 -->
+            <div class="header-section">
+                <h2 class="main-head">欢闹的白鸽，写作生活的<span>良友</span></h2>
+                <p class="sub-head">—— 从“生活点缀”到“灵魂渗透”的四重境界</p>
+            </div>
+
+            <!-- 卡片 1：生活层面 (暖色) -->
+            <div class="impact-card card-life c-life">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-house-chimney"></i></div>
+                    <div class="card-title">生活 · 生机与灵气</div>
+                </div>
+                <div class="card-text">
+                    对于远离城市、独居乡下的作者而言：
+                    <div class="arrow-connect"><i class="fa-solid fa-arrow-down"></i></div>
+                    白鸽的到来缓解了单调寂寞的写作生活，给古老的家族老屋带来了<span class="highlight" style="color:var(--accent-warm)">生机与灵气</span>。
+                </div>
+            </div>
+
+            <!-- 卡片 2：心境层面 (蓝色) -->
+            <div class="impact-card card-mind c-mind">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-water"></i></div>
+                    <div class="card-title">心境 · 清澈与和平</div>
+                </div>
+                <div class="card-text">
+                    老白鸽哺育幼鸽时的温情与欢乐：
+                    <div class="arrow-connect"><i class="fa-solid fa-arrow-down"></i></div>
+                    帮助“我”的情绪由亢奋归于<span class="highlight" style="color:var(--accent-blue)">冷静和清醒</span>，自觉调整到最佳的写作心态。
+                </div>
+            </div>
+
+            <!-- 卡片 3：创作层面 (墨色) -->
+            <div class="impact-card card-write c-write">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-scroll"></i></div>
+                    <div class="card-title">创作 · 力量与灵感</div>
+                </div>
+                <div class="card-text">
+                    在等待丑陋幼鸽蜕变的过程中：
+                    <div class="arrow-connect"><i class="fa-solid fa-arrow-down"></i></div>
+                    “我”获得了沉静的力量，将这份动人的情感<span class="highlight" style="color:var(--accent-ink)">渗透到作品人物</span>的气性把握之中。
+                </div>
+            </div>
+
+            <!-- 卡片 4：审美层面 (金色) -->
+            <div class="impact-card card-soul c-soul">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-sun"></i></div>
+                    <div class="card-title">审美 · 本真与圣洁</div>
+                </div>
+                <div class="card-text">
+                    看到一身纯白、胆怯而羞涩的幼鸽：
+                    <div class="arrow-connect"><i class="fa-solid fa-arrow-down"></i></div>
+                    “我”被纯净圣洁的<span class="highlight" style="color:var(--accent-gold)">本真之美</span>打动，感受到了自然之美的震撼力量。
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

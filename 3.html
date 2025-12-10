@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的白鸽 - 情感脉络</title>
+    <!-- 引入 FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Zhi+Mang+Xing&display=swap');
+
+        /* --- 核心变量 (保持一致) --- */
+        :root {
+            --primary-dark: #2c3e50;
+            --accent-blue: #3498db;
+            --accent-gold: #e1b12c;
+            --text-grey: #636e72;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --bg-texture: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1e1e1e;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Serif SC', serif;
+            overflow: hidden;
+        }
+
+        /* --- PPT 容器 4:3 --- */
+        .slide-container {
+            width: 1024px;
+            height: 768px;
+            background-color: #fdfdfd;
+            background-image: var(--bg-texture);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 顶部导航 (一致性) --- */
+        .top-nav {
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.5);
+            z-index: 10;
+        }
+
+        .nav-title {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-step {
+            font-family: 'Zhi Mang Xing', cursive;
+            font-size: 1.8rem;
+            color: var(--text-grey);
+            opacity: 0.8;
+        }
+
+        /* --- 装饰背景 --- */
+        .bg-illustration {
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 500px;
+            height: 500px;
+            background-image: url('https://images.unsplash.com/photo-1544604924-19c2c2f6d6c9?q=80&w=1000&auto=format&fit=crop'); /* 鸽子羽毛特写 */
+            background-size: cover;
+            opacity: 0.1;
+            mask-image: radial-gradient(circle, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+            z-index: 0;
+            filter: grayscale(100%);
+        }
+
+        /* --- 主内容区：网格布局 --- */
+        .content-area {
+            flex: 1;
+            padding: 40px 60px;
+            display: flex;
+            gap: 40px;
+            z-index: 5;
+        }
+
+        /* 左侧：引导语与总结 */
+        .left-guide {
+            flex: 0.3;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            line-height: 1.3;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-blue);
+            padding-left: 20px;
+        }
+        
+        .guide-text {
+            font-size: 1rem;
+            color: var(--text-grey);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .highlight-box {
+            background: rgba(225, 177, 44, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed var(--accent-gold);
+        }
+        .highlight-box h4 {
+            color: #b78a0a;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .highlight-box p {
+            font-size: 0.9rem;
+            color: #5d5d5d;
+        }
+
+        /* 右侧：情感卡片网格 */
+        .card-grid {
+            flex: 0.7;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+            overflow-y: auto;
+            padding-right: 10px; /* 滚动条预留 */
+        }
+
+        /* 卡片样式 */
+        .emotion-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        /* 卡片悬停效果 */
+        .emotion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.15);
+            border-color: var(--accent-blue);
+        }
+
+        .emotion-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-blue);
+            opacity: 0.5;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .event-tag {
+            font-size: 0.85rem;
+            background: #ecf0f1;
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: var(--text-grey);
+            font-weight: bold;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            opacity: 0.8;
+        }
+
+        .event-desc {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .emotion-result {
+            margin-top: auto;
+            border-top: 1px dashed #eee;
+            padding-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emotion-label {
+            font-size: 0.8rem;
+            color: #b2bec3;
+        }
+        
+        .emotion-word {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            font-weight: bold;
+            font-family: "KaiTi", serif;
+        }
+
+        /* 特殊卡片：高潮部分 */
+        .card-climax {
+            grid-column: span 2; /* 跨两列 */
+            background: linear-gradient(135deg, #fff 0%, #f0f8ff 100%);
+            border-color: var(--accent-blue);
+        }
+        .card-climax::before { background: var(--accent-gold); }
+        .card-climax .emotion-word { color: var(--accent-gold); font-size: 1.4rem; }
+
+        /* 动画延迟设置 */
+        .c1 { animation-delay: 0.2s; }
+        .c2 { animation-delay: 0.4s; }
+        .c3 { animation-delay: 0.6s; }
+        .c4 { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- 背景装饰 -->
+        <div class="bg-illustration"></div>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-title">
+                <i class="fa-solid fa-feather-pointed" style="color: var(--accent-blue);"></i>
+                活动二：细读课文
+            </div>
+            <div class="nav-step">体悟情感</div>
+        </nav>
+
+        <div class="content-area">
+            
+            <!-- 左侧：任务引导 -->
+            <section class="left-guide">
+                <h2 class="section-title">
+                    情感<br>
+                    <span style="font-size: 1.2rem; font-weight: normal; color: var(--text-grey);">是文章的经纬</span>
+                </h2>
+                <p class="guide-text">
+                    请同学们结合“我”的养鸽经历，在文中圈画出表达作者情感的关键语句，完成情感脉络的梳理。
+                </p>
+                
+                <div class="highlight-box">
+                    <h4><i class="fa-regular fa-lightbulb"></i> 学习提示</h4>
+                    <p>注意作者对白鸽称呼的变化，以及描写白鸽动作神态时流露出的主观感受。</p>
+                </div>
+            </section>
+
+            <!-- 右侧：详实的卡片网格 (对应图片1的表格内容) -->
+            <section class="card-grid">
+                
+                <!-- 卡片 1 -->
+                <div class="emotion-card c1">
+                    <div class="card-header">
+                        <span class="event-tag">阶段一</span>
+                        <i class="fa-solid fa-comments card-icon"></i>
+                    </div>
+                    <div class="event-desc">
+                        听老舅介绍自己养的鸽子时...
+                    </div>
+                    <div class="emotion-result">
+                        <span class="emotion-label">作者情感：</span>
+                        <span class="emotion-word">心生向往</span>
+                    </div>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="emotion-card c2">
+                    <div class="card-header">
+                        <span class="event-tag">阶段二</span>
+                        <i class="fa-solid fa-basket-shopping card-icon"></i>
+                    </div>
+                    <div class="event-desc">
+                        老舅捉来一对老白鸽，“我”得到白鸽...
+                    </div>
+                    <div class="emotion-result">
+                        <span class="emotion-label">作者情感：</span>
+                        <span class="emotion-word">欣喜感激</span>
+                    </div>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="emotion-card c3">
+                    <div class="card-header">
+                        <span class="event-tag">阶段三</span>
+                        <i class="fa-solid fa-hand-holding-heart card-icon"></i>
+                    </div>
+                    <div class="event-desc">
+                        “我”认真喂养，成为亲密伙伴...
+                    </div>
+                    <div class="emotion-result">
+                        <span class="emotion-label">作者情感：</span>
+                        <span class="emotion-word">感到惊喜</span>
+                    </div>
+                </div>
+
+                <!-- 卡片 4 -->
+                <div class="emotion-card c4">
+                    <div class="card-header">
+                        <span class="event-tag">阶段四</span>
+                        <i class="fa-solid fa-egg card-icon"></i>
+                    </div>
+                    <div class="event-desc">
+                        白鸽产卵、孵蛋、雏鸟孵出...
+                    </div>
+                    <div class="emotion-result">
+                        <span class="emotion-label">作者情感：</span>
+                        <span class="emotion-word">喜悦、好奇、沉静</span>
+                    </div>
+                </div>
+
+                <!-- 卡片 5 (横跨的大卡片 - 高潮) -->
+                <div class="emotion-card card-climax c4">
+                    <div class="card-header">
+                        <span class="event-tag" style="background:#f1c40f; color:#fff;">高潮时刻</span>
+                        <i class="fa-solid fa-dove card-icon" style="color: var(--accent-gold);"></i>
+                    </div>
+                    <div class="event-desc" style="font-size: 1.1rem;">
+                        雏鸟终于长成，学会飞翔，“我”拍掌激励...
+                    </div>
+                    <div class="emotion-result">
+                        <span class="emotion-label">核心情感：</span>
+                        <span class="emotion-word">深深震颤、自豪、陶醉</span>
+                    </div>
+                    <!-- 引用一句原文增强文学性 -->
+                    <p style="margin-top:10px; font-size:0.9rem; color:#7f8c8d; font-style:italic;">
+                        “自然的美才是真实的美，是最有力量的美，最震憾人心的美。”
+                    </p>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>

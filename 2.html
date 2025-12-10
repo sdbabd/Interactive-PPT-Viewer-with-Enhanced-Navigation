@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的白鸽 - 整体感知</title>
+    <!-- 引入 FontAwesome 图标库 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- 引入 Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Ma+Shan+Zheng&display=swap');
+
+        /* --- 核心变量 (保持风格统一) --- */
+        :root {
+            --primary-dark: #2c3e50;
+            --primary-light: #ecf0f1;
+            --accent-gold: #d4af37; /* 增加一点金色质感，显得更雅致 */
+            --accent-blue: #3498db;
+            --text-grey: #57606f;
+            --glass-panel: rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1e1e1e;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Serif SC', serif;
+            overflow: hidden;
+        }
+
+        /* --- PPT 容器 4:3 --- */
+        .slide-container {
+            width: 1024px;
+            height: 768px;
+            background-color: #fdfdfd;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.6);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png'); /* 纸张纹理 */
+        }
+
+        /* --- 背景装饰 --- */
+        .ink-bg {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(223, 230, 233, 0.6) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        /* --- 顶部导航条 --- */
+        .top-nav {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+            padding-bottom: 15px;
+        }
+
+        .nav-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-step {
+            font-family: 'Ma Shan Zheng', cursive; /* 书法字体 */
+            font-size: 1.8rem;
+            color: var(--text-grey);
+            opacity: 0.6;
+        }
+
+        /* --- 主内容区 --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            height: 100%;
+            padding-top: 100px; /* 避开顶部导航 */
+        }
+
+        /* 左侧：情境区 */
+        .left-panel {
+            padding: 40px 0 40px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .image-card {
+            width: 90%;
+            height: 320px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            margin-bottom: 30px;
+            transform: rotate(-2deg);
+            border: 5px solid #fff;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 5s ease;
+        }
+        .image-card:hover img { transform: scale(1.1); }
+
+        .excerpt-box {
+            background: rgba(241, 242, 246, 0.8);
+            border-left: 4px solid var(--accent-blue);
+            padding: 20px;
+            width: 95%;
+            position: relative;
+            animation: slideInUp 1s ease-out 0.5s backwards;
+        }
+
+        .excerpt-text {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .excerpt-source {
+            display: block;
+            text-align: right;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        /* 右侧：时间轴区 */
+        .right-panel {
+            padding: 20px 60px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .section-header span {
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+        /* 时间轴样式 */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px dashed #bdc3c7;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 45px;
+            opacity: 0;
+            transform: translateX(20px);
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+
+        /* 动画延迟 */
+        .t1 { animation-delay: 0.8s; }
+        .t2 { animation-delay: 1.2s; }
+        .t3 { animation-delay: 1.6s; }
+        .t4 { animation-delay: 2.0s; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -39px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border: 4px solid var(--accent-blue);
+            border-radius: 50%;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover .timeline-dot {
+            background: var(--accent-blue);
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.4);
+        }
+
+        .timeline-content {
+            background: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #ecf0f1;
+            transition: transform 0.3s;
+        }
+        .timeline-content:hover { transform: translateY(-3px); }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .text-box h3 {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .text-box p {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+        }
+
+        /* 装饰：右下角水印 */
+        .watermark {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 15rem;
+            color: rgba(0,0,0,0.02);
+            font-family: 'Ma Shan Zheng', cursive;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 动画定义 */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- 装饰背景 -->
+        <div class="ink-bg"></div>
+        <div class="watermark">鸽</div>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-title">
+                <i class="fa-solid fa-book-reader" style="color: var(--accent-blue);"></i>
+                活动一：初读课文
+            </div>
+            <div class="nav-step">整体感知</div>
+        </nav>
+
+        <div class="content-grid">
+            <!-- 左侧：情境与引言 -->
+            <section class="left-panel">
+                <div class="image-card">
+                    <!-- 使用一张具有乡村老屋或宁静氛围的图片 -->
+                    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=1000&auto=format&fit=crop" alt="乡村意境">
+                </div>
+                
+                <div class="excerpt-box">
+                    <p class="excerpt-text">
+                        “在远离城市的乡下故园里住着读书写作……<br>
+                        给单调、寂寞的写作生活，<br>
+                        给家族老屋带来了生机与灵气。”
+                    </p>
+                    <span class="excerpt-source">—— 摘自课文背景</span>
+                </div>
+            </section>
+
+            <!-- 右侧：脉络梳理 (基于图片1和4的内容) -->
+            <section class="right-panel">
+                <h2 class="section-header">梳理“我”的养鸽经历 <span>Narrative Structure</span></h2>
+                
+                <div class="timeline">
+                    <!-- 节点 1 -->
+                    <div class="timeline-item t1">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="icon-box"><i class="fa-regular fa-heart"></i></div>
+                            <div class="text-box">
+                                <h3>向往白鸽</h3>
+                                <p>听老舅介绍，心生向往</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 节点 2 -->
+                    <div class="timeline-item t2">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="icon-box"><i class="fa-solid fa-gift"></i></div>
+                            <div class="text-box">
+                                <h3>得到白鸽</h3>
+                                <p>老舅捉来一对，惊喜万分</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 节点 3 -->
+                    <div class="timeline-item t3">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="icon-box"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                            <div class="text-box">
+                                <h3>喂养白鸽</h3>
+                                <p>悉心照料，成为亲密伙伴</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 节点 4 -->
+                    <div class="timeline-item t4">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="icon-box"><i class="fa-solid fa-dove"></i></div>
+                            <div class="text-box">
+                                <h3>白鸽飞翔</h3>
+                                <p>雏鸟成长，振翅高飞</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
