@@ -239,8 +239,72 @@
         }
         .click-prev { left: 0; }
         .click-next { right: 0; }
-        
-        /* 鼠标悬停在翻页区时显示提示箭头 (可选，暂不加，保持简洁) */
+
+        /* 翻页区域悬停时的箭头提示 */
+        .click-zone::before {
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.95), rgba(41, 128, 185, 0.95));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(52, 152, 219, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .click-prev::before {
+            content: '\f104'; /* FontAwesome angle-left */
+            left: 10px;
+        }
+
+        .click-next::before {
+            content: '\f105'; /* FontAwesome angle-right */
+            right: 10px;
+        }
+
+        .click-zone:hover::before {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 30px rgba(52, 152, 219, 0.6);
+        }
+
+        /* 添加额外的光晕效果 */
+        .click-zone::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .click-prev::after {
+            left: 0;
+        }
+
+        .click-next::after {
+            right: 0;
+        }
+
+        .click-zone:hover::after {
+            opacity: 1;
+        }
 
     </style>
 </head>
