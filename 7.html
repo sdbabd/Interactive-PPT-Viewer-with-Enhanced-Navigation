@@ -29,6 +29,32 @@
             align-items: center;
             font-family: 'Noto Serif SC', serif;
             overflow: hidden;
+            /* 防止焦点和选择 */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            /* 移除焦点轮廓 */
+            outline: none;
+        }
+
+        body:focus {
+            outline: none;
+        }
+
+        body::-moz-focus-inner {
+            border: 0;
+        }
+
+        /* 防止任何元素获得焦点 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
         /* --- PPT 容器 --- */
@@ -54,6 +80,43 @@
             background: rgba(255,255,255,0.6);
             backdrop-filter: blur(5px);
             z-index: 20;
+        }
+
+        /* --- 探索提示 --- */
+        .exploration-hint {
+            padding: 10px 15px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(0,0,0,0.03);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-grey);
+            font-style: italic;
+            animation: hintPulse 3s ease-in-out infinite;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .exploration-hint i {
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            animation: compassSpin 4s linear infinite;
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes compassSpin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
         }
 
         .nav-title {
@@ -122,6 +185,7 @@
             border-left: 3px solid var(--accent-blue);
             padding-left: 25px;
             margin-top: 20px;
+            position: relative;
         }
 
         .def-label {
@@ -158,8 +222,112 @@
             justify-content: center;
             align-items: center;
             border-radius: 8px;
-            opacity: 0.8;
-            transform: rotate(-5deg);
+            opacity: 0;
+            transform: rotate(-5deg) scale(0);
+            transition: all 0.6s ease-out;
+        }
+
+        /* 盖章动画 */
+        .seal-mark.stamped {
+            animation: stampEffect 0.8s ease-out forwards;
+        }
+
+        @keyframes stampEffect {
+            0% {
+                opacity: 0;
+                transform: rotate(-5deg) scale(2) translateY(-20px);
+            }
+            50% {
+                opacity: 1;
+                transform: rotate(-5deg) scale(1.2) translateY(0);
+            }
+            100% {
+                opacity: 0.8;
+                transform: rotate(-5deg) scale(1) translateY(0);
+            }
+        }
+
+        /* 模糊状态 */
+        .blurred {
+            filter: blur(8px);
+            opacity: 0.3;
+            transition: all 1s ease-out;
+        }
+
+        .blurred.revealed {
+            filter: blur(0);
+            opacity: 1;
+        }
+
+        /* 圆形进度条容器 */
+        .concept-area {
+            position: relative;
+        }
+
+        .progress-container {
+            width: 120px;
+            height: 120px;
+            position: absolute;
+            top: 62%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            /* 确保进度条不受父元素模糊效果影响 */
+            filter: none !important;
+            opacity: 1 !important;
+            pointer-events: none; /* 防止进度条阻挡用户操作 */
+        }
+
+        /* 进度条消失动画 */
+        .progress-container.hiding {
+            animation: fadeOutScale 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeOutScale {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+        }
+
+        .progress-ring {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.6s ease;
+            stroke: var(--accent-blue);
+            stroke-width: 6;
+            fill: none;
+            stroke-linecap: round;
+        }
+
+        .progress-bg {
+            stroke: rgba(0,0,0,0.1);
+            stroke-width: 6;
+            fill: none;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            font-family: 'Long Cang', cursive;
+        }
+
+        .progress-complete {
+            color: var(--accent-gold);
         }
 
         /* --- 右侧：重构为“流动的叙事线” (无框设计) --- */
@@ -193,12 +361,75 @@
             opacity: 0;
             animation: slideLeftFade 0.8s ease-out forwards;
         }
-        
+
         .sn-1 { animation-delay: 0.2s; }
         .sn-2 { animation-delay: 0.5s; }
         .sn-3 { animation-delay: 0.8s; }
 
         .story-node:last-child { margin-bottom: 0; }
+
+        /* 锁定状态样式 */
+        .story-node.locked .node-visual {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .story-node.locked .node-content {
+            opacity: 0;
+            transform: translateX(30px);
+            pointer-events: none;
+        }
+
+        .story-node.unlocked .node-content {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+            transition: all 0.6s ease-out;
+        }
+
+        /* 解锁状态样式 */
+        .story-node.unlocked .node-visual {
+            cursor: default;
+        }
+
+        /* 锁掉落动画 */
+        @keyframes lockDrop {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(20px) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 图标出现动画 */
+        @keyframes iconAppear {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .lock-dropping {
+            animation: lockDrop 0.8s ease-in forwards;
+        }
+
+        .icon-appearing {
+            animation: iconAppear 0.6s ease-out;
+        }
 
         /* 视觉容器 (圆) */
         .node-visual {
@@ -297,7 +528,7 @@
 
     </style>
 </head>
-<body>
+<body tabindex="-1" onfocus="this.blur()">
 
     <div class="slide-container">
         
@@ -313,7 +544,7 @@
         </nav>
 
         <div class="main-content">
-            
+
             <!-- 左侧：保留您喜欢的概念解构 -->
             <section class="concept-area">
                 <div class="hero-title">
@@ -323,26 +554,41 @@
                     <p> 白鸽</p>
                 </div>
 
-                <div class="definition-box">
+                <div class="definition-box blurred" id="definitionBox">
                     <span class="def-label">Definition</span>
                     <p class="def-text">
-                        “我的”不仅是所有权，更是<b>情感的归属</b>。<br>
+                        "我的"不仅是所有权，更是<b>情感的归属</b>。<br>
                         它是一段从陌生到亲密，从呵护到守望的生命旅程。
                     </p>
                 </div>
-                
-                <div class="seal-mark">情之<br>所系</div>
+
+                <!-- 圆形进度条叠加在内容上方 -->
+                <div class="progress-container" id="progressContainer">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="progress-ring-circle" id="progressCircle" cx="60" cy="60" r="54"
+                                stroke-dasharray="339.292" stroke-dashoffset="339.292"></circle>
+                    </svg>
+                    <div class="progress-text" id="progressText">0/3</div>
+                </div>
+
+                <div class="seal-mark" id="sealMark">情之<br>所系</div>
             </section>
 
             <!-- 右侧：重构后的流动叙事 (无框设计) -->
             <section class="timeline-area">
+                <!-- 探索提示 -->
+                <div class="exploration-hint">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>点击锁图标，探索情感发展历程</span>
+                </div>
                 <!-- 贯穿线 -->
                 <div class="timeline-line"></div>
 
                 <!-- 节点 1 -->
-                <div class="story-node sn-1">
+                <div class="story-node sn-1 locked" data-locked-icon="fa-lock" data-unlocked-icon="fa-hand-holding-heart">
                     <div class="node-visual">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <i class="fa-solid fa-lock"></i>
                     </div>
                     <div class="node-content">
                         <div class="node-text-group">
@@ -354,9 +600,9 @@
                 </div>
 
                 <!-- 节点 2 -->
-                <div class="story-node sn-2">
+                <div class="story-node sn-2 locked" data-locked-icon="fa-lock" data-unlocked-icon="fa-shield-heart">
                     <div class="node-visual">
-                        <i class="fa-solid fa-shield-heart"></i>
+                        <i class="fa-solid fa-lock"></i>
                     </div>
                     <div class="node-content">
                         <div class="node-text-group">
@@ -368,9 +614,9 @@
                 </div>
 
                 <!-- 节点 3 (金色升华) -->
-                <div class="story-node gold sn-3">
+                <div class="story-node gold sn-3 locked" data-locked-icon="fa-lock" data-unlocked-icon="fa-mountain-sun">
                     <div class="node-visual">
-                        <i class="fa-solid fa-mountain-sun"></i>
+                        <i class="fa-solid fa-lock"></i>
                     </div>
                     <div class="node-content" style="border-bottom: none;">
                         <div class="node-text-group">
@@ -384,6 +630,116 @@
             </section>
         </div>
     </div>
+
+    <script>
+        // 等待页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移除页面焦点，避免光标显示
+            document.body.blur();
+            window.focus();
+
+            // 阻止页面获得焦点
+            document.addEventListener('focus', function(e) {
+                if (e.target === document.body) {
+                    e.target.blur();
+                }
+            }, true);
+            // 获取所有锁定的节点
+            const lockedNodes = document.querySelectorAll('.story-node.locked');
+            const progressCircle = document.getElementById('progressCircle');
+            const progressText = document.getElementById('progressText');
+            const progressContainer = document.getElementById('progressContainer');
+            const definitionBox = document.getElementById('definitionBox');
+            const sealMark = document.getElementById('sealMark');
+
+            let unlockedCount = 0;
+            const totalCount = 3;
+            const circumference = 2 * Math.PI * 54; // 圆周长
+
+            // 更新进度条
+            function updateProgress() {
+                const offset = circumference - (unlockedCount / totalCount) * circumference;
+                progressCircle.style.strokeDashoffset = offset;
+                progressText.textContent = `${unlockedCount}/${totalCount}`;
+
+                // 检查是否全部解锁
+                if (unlockedCount === totalCount) {
+                    progressText.classList.add('progress-complete');
+                    // 完成动画效果
+                    progressCircle.style.stroke = 'var(--accent-gold)';
+
+                    // 先显示进度条完成状态，然后隐藏进度条
+                    setTimeout(() => {
+                        progressContainer.classList.add('hiding');
+
+                        // 进度条消失后，再显示内容
+                        setTimeout(() => {
+                            progressContainer.style.display = 'none';
+                            definitionBox.classList.add('revealed');
+
+                            // 内容清晰显示后，添加盖章效果
+                            setTimeout(() => {
+                                sealMark.classList.add('stamped');
+                            }, 500);
+                        }, 800);
+                    }, 1000); // 等待1秒让用户看到完成状态
+                } else {
+                    // 部分解锁时使用蓝色
+                    progressCircle.style.stroke = 'var(--accent-blue)';
+                }
+            }
+
+            // 初始化进度
+            updateProgress();
+
+            // 为每个锁定的节点添加点击事件
+            lockedNodes.forEach(node => {
+                const visual = node.querySelector('.node-visual');
+                const icon = visual.querySelector('i');
+
+                // 添加解锁动画效果
+                visual.addEventListener('click', function() {
+                    if (node.classList.contains('locked')) {
+                        // 获取解锁后的图标类
+                        const unlockedIcon = node.getAttribute('data-unlocked-icon');
+
+                        // 增加解锁计数
+                        unlockedCount++;
+
+                        // 1. 先让锁掉落
+                        icon.classList.add('lock-dropping');
+
+                        // 2. 在锁掉落的过程中，准备新图标
+                        setTimeout(() => {
+                            // 清除锁的动画类
+                            icon.classList.remove('lock-dropping');
+
+                            // 移除锁定状态，添加解锁状态
+                            node.classList.remove('locked');
+                            node.classList.add('unlocked');
+
+                            // 更换为新图标
+                            icon.className = `fa-solid ${unlockedIcon}`;
+
+                            // 添加图标出现动画
+                            icon.classList.add('icon-appearing');
+
+                            // 移除图标动画类
+                            setTimeout(() => {
+                                icon.classList.remove('icon-appearing');
+                            }, 600);
+
+                        }, 400); // 在锁掉落到一半时开始更换图标
+
+                        // 更新进度
+                        setTimeout(() => {
+                            updateProgress();
+                        }, 300); // 延迟一点更新进度条效果
+                    }
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>
