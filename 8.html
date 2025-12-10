@@ -109,7 +109,7 @@
             padding: 30px 20px;
             position: relative;
             transition: all 0.4s ease;
-            cursor: default;
+            cursor: pointer; /* 改为可点击 */
             overflow: hidden;
         }
 
@@ -176,13 +176,54 @@
         }
         .card-gold .divider-dot { background-color: var(--accent-gold); }
 
-        /* 4. 正文 */
+        /* 4. 正文区域锁定状态 */
+        .card-body-container {
+            width: 100%;
+            min-height: 80px; /* 为锁图标留出空间 */
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        /* 小而精致的锁图标 */
+        .body-lock {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem; /* 小巧精致 */
+            color: var(--text-grey);
+            opacity: 0.4;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .elegant-card:hover .body-lock {
+            opacity: 0.6;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* 正文内容默认隐藏 */
         .card-body {
             font-size: 0.95rem;
             line-height: 1.8;
             color: #555;
             text-align: justify;
             width: 100%;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        /* 解锁后显示正文 */
+        .elegant-card.unlocked .card-body {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 解锁后隐藏锁图标 */
+        .elegant-card.unlocked .body-lock {
+            opacity: 0;
+            pointer-events: none;
         }
 
         /* 关键词高亮 */
@@ -234,51 +275,83 @@
         <div class="cards-wrapper">
 
             <!-- 卡片1：生活 (青蓝调) -->
-            <div class="elegant-card c1">
+            <div class="elegant-card c1" onclick="toggleCard(this)">
                 <div class="icon-box"><i class="fa-solid fa-house"></i></div>
                 <div class="vertical-h">生活良友</div>
                 <div class="divider-dot"></div>
-                <div class="card-body">
-                    对于远离城市、独居乡下的作者，白鸽缓解了单调与寂寞，给古老的家族老屋注入了<span class="kw">生机与灵气</span>。
+                <div class="card-body-container">
+                    <i class="fa-solid fa-lock body-lock"></i>
+                    <div class="card-body">
+                        对于远离城市、独居乡下的作者，白鸽缓解了单调与寂寞，给古老的家族老屋注入了<span class="kw">生机与灵气</span>。
+                    </div>
                 </div>
                 <div class="bg-char">生</div>
             </div>
 
             <!-- 卡片2：心境 (青蓝调) -->
-            <div class="elegant-card c2">
+            <div class="elegant-card c2" onclick="toggleCard(this)">
                 <div class="icon-box"><i class="fa-solid fa-water"></i></div>
                 <div class="vertical-h">心境清澈</div>
                 <div class="divider-dot"></div>
-                <div class="card-body">
-                    哺育幼鸽时的温情与欢乐，帮助“我”的情绪由亢奋归于<span class="kw">冷静和清醒</span>，调整到最佳写作心态。
+                <div class="card-body-container">
+                    <i class="fa-solid fa-lock body-lock"></i>
+                    <div class="card-body">
+                        哺育幼鸽时的温情与欢乐，帮助"我"的情绪由亢奋归于<span class="kw">冷静和清醒</span>，调整到最佳写作心态。
+                    </div>
                 </div>
                 <div class="bg-char">心</div>
             </div>
 
             <!-- 卡片3：创作 (青蓝调) -->
-            <div class="elegant-card c3">
+            <div class="elegant-card c3" onclick="toggleCard(this)">
                 <div class="icon-box"><i class="fa-solid fa-pen-fancy"></i></div>
                 <div class="vertical-h">创作灵感</div>
                 <div class="divider-dot"></div>
-                <div class="card-body">
-                    在等待蜕变中获得沉静的力量，将这份动人的情感<span class="kw">渗透</span>到作品人物气性的把握之中。
+                <div class="card-body-container">
+                    <i class="fa-solid fa-lock body-lock"></i>
+                    <div class="card-body">
+                        在等待蜕变中获得沉静的力量，将这份动人的情感<span class="kw">渗透</span>到作品人物气性的把握之中。
+                    </div>
                 </div>
                 <div class="bg-char">文</div>
             </div>
 
             <!-- 卡片4：灵魂 (暖金调，作为升华) -->
-            <div class="elegant-card card-gold c4">
+            <div class="elegant-card card-gold c4" onclick="toggleCard(this)">
                 <div class="icon-box"><i class="fa-regular fa-sun"></i></div>
                 <div class="vertical-h" style="color:var(--primary-dark);">本真之美</div>
                 <div class="divider-dot"></div>
-                <div class="card-body">
-                    被幼鸽纯净圣洁的<span class="kw">本真之美</span>深深打动，感受到了自然界最震撼人心的力量。
+                <div class="card-body-container">
+                    <i class="fa-solid fa-lock body-lock"></i>
+                    <div class="card-body">
+                        被幼鸽纯净圣洁的<span class="kw">本真之美</span>深深打动，感受到了自然界最震撼人心的力量。
+                    </div>
                 </div>
                 <div class="bg-char">灵</div>
             </div>
 
         </div>
     </div>
+
+    <script>
+        // 解锁卡片正文功能
+        function toggleCard(card) {
+            // 如果已经解锁，则不做任何操作
+            if (card.classList.contains('unlocked')) {
+                return;
+            }
+
+            // 添加解锁类
+            card.classList.add('unlocked');
+
+            // 改变锁图标为解锁状态（可选）
+            const lockIcon = card.querySelector('.body-lock');
+            if (lockIcon) {
+                lockIcon.classList.remove('fa-lock');
+                lockIcon.classList.add('fa-lock-open');
+            }
+        }
+    </script>
 
 </body>
 </html>
