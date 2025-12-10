@@ -167,6 +167,68 @@
             transform: translateX(30px);
             opacity: 0;
             animation: slideInLeft 0.8s ease-out forwards;
+            overflow: hidden; /* 为遮罩效果 */
+        }
+
+        /* 遮罩层 */
+        .note-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 0.4s ease;
+        }
+
+        .note-mask.hidden {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        /* 显示按钮 */
+        .reveal-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(231, 76, 60, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .reveal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+            background: linear-gradient(135deg, #c0392b, #a93226);
+        }
+
+        .reveal-btn:active {
+            transform: translateY(0);
+        }
+
+        /* 内容层 */
+        .note-content-wrapper {
+            position: relative;
+            z-index: 5;
+            transition: filter 0.5s ease;
+        }
+
+        .note-card.masked .note-content-wrapper {
+            filter: blur(3px);
+            user-select: none;
         }
 
         .n1 { animation-delay: 0.5s; }
@@ -287,38 +349,62 @@
             <div class="analysis-panel">
                 
                 <!-- 赏析点 1 -->
-                <div class="note-card n1">
-                    <div class="note-title">
-                        <i class="fa-solid fa-pen-nib"></i> 
-                        鲜明的对比 <span class="badge">修辞手法</span>
+                <div class="note-card n1 masked">
+                    <div class="note-content-wrapper">
+                        <div class="note-title">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            鲜明的对比 <span class="badge">修辞手法</span>
+                        </div>
+                        <div class="note-content">
+                            作者将白鸽幼时的"丑陋、胆怯"与成年后的"纯白、本真"进行强烈对比。
+                            <strong>欲扬先抑</strong>，更突显出生命的蜕变与圣洁。
+                        </div>
                     </div>
-                    <div class="note-content">
-                        作者将白鸽幼时的“丑陋、胆怯”与成年后的“纯白、本真”进行强烈对比。
-                        <strong>欲扬先抑</strong>，更突显出生命的蜕变与圣洁。
+                    <div class="note-mask" onclick="revealCard(this)">
+                        <button class="reveal-btn">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>解密赏析</span>
+                        </button>
                     </div>
                 </div>
 
                 <!-- 赏析点 2 -->
-                <div class="note-card n2">
-                    <div class="note-title">
-                        <i class="fa-regular fa-face-smile"></i> 
-                        生动的拟人 <span class="badge">描写角度</span>
+                <div class="note-card n2 masked">
+                    <div class="note-content-wrapper">
+                        <div class="note-title">
+                            <i class="fa-regular fa-face-smile"></i>
+                            生动的拟人 <span class="badge">描写角度</span>
+                        </div>
+                        <div class="note-content">
+                            用"羞涩"、"稚气"等词赋予白鸽以人的灵性。
+                            这不仅仅是在写鸟，更是在写一位<strong>"成长的伙伴"</strong>。
+                        </div>
                     </div>
-                    <div class="note-content">
-                        用“羞涩”、“稚气”等词赋予白鸽以人的灵性。
-                        这不仅仅是在写鸟，更是在写一位<strong>“成长的伙伴”</strong>。
+                    <div class="note-mask" onclick="revealCard(this)">
+                        <button class="reveal-btn">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>解密赏析</span>
+                        </button>
                     </div>
                 </div>
 
                 <!-- 赏析点 3 -->
-                <div class="note-card n3">
-                    <div class="note-title">
-                        <i class="fa-solid fa-heart-pulse"></i> 
-                        情感的升华 <span class="badge">主旨探究</span>
+                <div class="note-card n3 masked">
+                    <div class="note-content-wrapper">
+                        <div class="note-title">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                            情感的升华 <span class="badge">主旨探究</span>
+                        </div>
+                        <div class="note-content">
+                            为何会"震颤"？因为作者在白鸽身上看到了<strong>"纯净圣洁的生命力"</strong>。
+                            这种美治愈了作者在寂寞写作生活中的心灵。
+                        </div>
                     </div>
-                    <div class="note-content">
-                        为何会“震颤”？因为作者在白鸽身上看到了<strong>“纯净圣洁的生命力”</strong>。
-                        这种美治愈了作者在寂寞写作生活中的心灵。
+                    <div class="note-mask" onclick="revealCard(this)">
+                        <button class="reveal-btn">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>解密赏析</span>
+                        </button>
                     </div>
                 </div>
 
@@ -330,6 +416,19 @@
             <span>生命之美</span>
         </div>
     </div>
+
+    <script>
+        function revealCard(mask) {
+            // Add hidden class to mask with animation
+            mask.classList.add('hidden');
+
+            // Remove masked class from parent card after a short delay
+            setTimeout(() => {
+                const card = mask.parentElement;
+                card.classList.remove('masked');
+            }, 300);
+        }
+    </script>
 
 </body>
 </html>
