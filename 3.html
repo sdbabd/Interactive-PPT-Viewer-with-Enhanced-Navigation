@@ -90,7 +90,7 @@
         /* --- 主内容区：网格布局 --- */
         .content-area {
             flex: 1;
-            padding: 40px 60px;
+            padding: 10px 60px;
             display: flex;
             gap: 40px;
             z-index: 5;
@@ -148,6 +148,16 @@
             /* 禁止滚动 */
         }
 
+        /* 底部高潮卡片区域 */
+        .climax-section {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0px 60px;
+            z-index: 10;
+        }
+
+
         /* 卡片样式 */
         .emotion-card {
             background: var(--card-bg);
@@ -179,7 +189,6 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 4px;
             height: 100%;
             background: var(--accent-blue);
             opacity: 0.5;
@@ -235,12 +244,6 @@
             font-family: "KaiTi", serif;
         }
 
-        /* 特殊卡片：高潮部分 */
-        .card-climax {
-            grid-column: span 2; /* 跨两列 */
-            background: linear-gradient(135deg, #fff 0%, #f0f8ff 100%);
-            border-color: var(--accent-blue);
-        }
         .card-climax::before { background: var(--accent-gold); }
         .card-climax .emotion-word { color: var(--accent-gold); font-size: 1.4rem; }
 
@@ -353,26 +356,28 @@
                     </div>
                 </div>
 
-                <!-- 卡片 5 (横跨的大卡片 - 高潮) -->
-                <div class="emotion-card card-climax c4">
-                    <div class="card-header">
-                        <span class="event-tag" style="background:#f1c40f; color:#fff;">高潮时刻</span>
-                        <i class="fa-solid fa-dove card-icon" style="color: var(--accent-gold);"></i>
-                    </div>
-                    <div class="event-desc" style="font-size: 1.1rem;">
-                        雏鸟终于长成，学会飞翔，“我”拍掌激励...
-                    </div>
-                    <div class="emotion-result">
-                        <span class="emotion-label">核心情感：</span>
-                        <span class="emotion-word">深深震颤、自豪、陶醉</span>
-                    </div>
-                    <!-- 引用一句原文增强文学性 -->
-                    <p style="margin-top:10px; font-size:0.9rem; color:#7f8c8d; font-style:italic;">
-                        “自然的美才是真实的美，是最有力量的美，最震憾人心的美。”
-                    </p>
-                </div>
-
             </section>
+        </div>
+
+        <!-- 底部高潮卡片 -->
+        <div class="climax-section">
+            <div class="emotion-card card-climax c4">
+                <div class="card-header">
+                    <span class="event-tag" style="background:#f1c40f; color:#fff;">高潮时刻</span>
+                    <i class="fa-solid fa-dove card-icon" style="color: var(--accent-gold);"></i>
+                </div>
+                <div class="event-desc" style="font-size: 1.1rem;">
+                    雏鸟终于长成，学会飞翔，"我"拍掌激励...
+                </div>
+                <div class="emotion-result">
+                    <span class="emotion-label">核心情感：</span>
+                    <span class="emotion-word">深深震颤、自豪、陶醉</span>
+                </div>
+                <!-- 引用一句原文增强文学性 -->
+                <p style="margin-top:10px; font-size:0.9rem; color:#7f8c8d; font-style:italic;">
+                    "自然的美才是真实的美，是最有力量的美，最震憾人心的美。"
+                </p>
+            </div>
         </div>
     </div>
 
