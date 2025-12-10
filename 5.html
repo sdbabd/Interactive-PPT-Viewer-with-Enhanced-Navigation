@@ -28,6 +28,32 @@
             align-items: center;
             font-family: 'Noto Serif SC', serif;
             overflow: hidden;
+            /* 防止焦点和选择 */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            /* 移除焦点轮廓 */
+            outline: none;
+        }
+
+        body:focus {
+            outline: none;
+        }
+
+        body::-moz-focus-inner {
+            border: 0;
+        }
+
+        /* 防止任何元素获得焦点 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
         /* --- PPT 容器 4:3 --- */
@@ -339,7 +365,7 @@
 
     </style>
 </head>
-<body>
+<body tabindex="-1" onfocus="this.blur()">
 
     <div class="slide-container">
         <!-- 背景意象：田园/土地 -->
@@ -435,16 +461,30 @@
     </div>
 
   <script>
-        // 获取所有卡片
-        const cards = document.querySelectorAll('.flip-card');
+        // 等待页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移除页面焦点，避免光标显示
+            document.body.blur();
+            window.focus();
 
-        // 为每个卡片添加点击事件
-        cards.forEach(card => {
-            // 为卡片的正面添加点击事件
-            const cardFront = card.querySelector('.card-front');
-            cardFront.addEventListener('click', () => {
-                // 切换翻转状态
-                card.classList.toggle('flipped');
+            // 阻止页面获得焦点
+            document.addEventListener('focus', function(e) {
+                if (e.target === document.body) {
+                    e.target.blur();
+                }
+            }, true);
+
+            // 获取所有卡片
+            const cards = document.querySelectorAll('.flip-card');
+
+            // 为每个卡片添加点击事件
+            cards.forEach(card => {
+                // 为卡片的正面添加点击事件
+                const cardFront = card.querySelector('.card-front');
+                cardFront.addEventListener('click', () => {
+                    // 切换翻转状态
+                    card.classList.toggle('flipped');
+                });
             });
         });
     </script>

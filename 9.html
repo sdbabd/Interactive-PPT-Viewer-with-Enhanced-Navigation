@@ -28,6 +28,32 @@
             align-items: center;
             font-family: 'Noto Serif SC', serif;
             overflow: hidden;
+            /* 防止焦点和选择 */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            /* 移除焦点轮廓 */
+            outline: none;
+        }
+
+        body:focus {
+            outline: none;
+        }
+
+        body::-moz-focus-inner {
+            border: 0;
+        }
+
+        /* 防止任何元素获得焦点 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
         /* --- PPT 容器 --- */
@@ -236,7 +262,7 @@
 
     </style>
 </head>
-<body>
+<body tabindex="-1" onfocus="this.blur()">
 
     <div class="slide-container">
         <!-- 背景：淡墨山水 -->
@@ -297,10 +323,26 @@
         </div>
 
         <div class="quote-bottom">
-            “一种新的美丽的生命连接着厚重故土的历史感涌上心头”
+            "一种新的美丽的生命连接着厚重故土的历史感涌上心头"
         </div>
 
     </div>
+
+    <script>
+        // 等待页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移除页面焦点，避免光标显示
+            document.body.blur();
+            window.focus();
+
+            // 阻止页面获得焦点
+            document.addEventListener('focus', function(e) {
+                if (e.target === document.body) {
+                    e.target.blur();
+                }
+            }, true);
+        });
+    </script>
 
 </body>
 </html>

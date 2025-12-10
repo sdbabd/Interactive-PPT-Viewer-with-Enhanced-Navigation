@@ -14,6 +14,32 @@
             background-color: #1e1e1e; /* 统一深色背景 */
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* 防止焦点和选择 */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            /* 移除焦点轮廓 */
+            outline: none;
+        }
+
+        body:focus, html:focus {
+            outline: none;
+        }
+
+        body::-moz-focus-inner, html::-moz-focus-inner {
+            border: 0;
+        }
+
+        /* 防止任何元素获得焦点 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
         /* 播放容器，用于居中和缩放 iframe */

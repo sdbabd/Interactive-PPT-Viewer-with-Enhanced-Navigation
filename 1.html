@@ -29,6 +29,32 @@
             align-items: center;
             font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; /* 使用衬线体，更具文学感 */
             overflow: hidden;
+            /* 防止焦点和选择 */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            /* 移除焦点轮廓 */
+            outline: none;
+        }
+
+        body:focus {
+            outline: none;
+        }
+
+        body::-moz-focus-inner {
+            border: 0;
+        }
+
+        /* 防止任何元素获得焦点 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
         /* --- 4:3 PPT 容器 (1024x768) --- */
@@ -282,7 +308,7 @@
 
     </style>
 </head>
-<body>
+<body tabindex="-1" onfocus="this.blur()">
 
     <div class="slide-container">
         <!-- 动态背景层 -->
@@ -349,5 +375,17 @@
         </div>
     </div>
 
+  <script>
+        // 移除页面焦点，避免光标显示
+        document.body.blur();
+        window.focus();
+
+        // 阻止页面获得焦点
+        document.addEventListener('focus', function(e) {
+            if (e.target === document.body) {
+                e.target.blur();
+            }
+        }, true);
+    </script>
 </body>
 </html>
