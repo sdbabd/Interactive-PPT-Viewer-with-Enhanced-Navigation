@@ -145,92 +145,137 @@
             padding: 0 20px;
         }
 
-        /* 升级版：微光琉璃卡片 */
-        .glass-card {
+        /* 卡片翻转容器 */
+        .flip-card {
             flex: 1;
+            height: 320px;
             position: relative;
-            background: rgba(255, 255, 255, 0.75); /* 稍微降低不透明度 */
-            backdrop-filter: blur(20px) saturate(180%); /* 增强磨砂和色彩饱和 */
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 20px; /* 更圆润的倒角 */
-            padding: 40px 30px;
-            text-align: center;
-            overflow: hidden; /* 用于裁剪内部光晕 */
-            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-            box-shadow: 
-                0 10px 40px -10px rgba(0,0,0,0.1),
-                inset 0 0 0 1px rgba(255,255,255,0.5); /* 内发光 */
-            
-            /* 初始状态：轻微上浮 */
-            transform: translateY(20px);
-            opacity: 0;
-            animation: slideUpFade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            max-height: 320px;
         }
 
-        /* 内部光晕装饰 - 使用伪元素创造弥散光 */
-        .glass-card::before {
-            content: '';
+        /* 卡片正面和背面 */
+        .card-face {
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 50% 50%, var(--glow-color), transparent 60%);
-            opacity: 0.15; /* 极淡的光晕 */
-            z-index: 0;
-            transition: opacity 0.5s ease;
-        }
-        
-        /* 底部强调光条 */
-        .glass-card::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
+            top: 0;
             left: 0;
             width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, var(--glow-color), transparent);
-            opacity: 0.6;
+            height: 100%;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s ease-in-out;
         }
 
-        /* 定义各卡片的主题色变量 */
-        .c1 { --glow-color: #7f8c8d; animation-delay: 0.2s; } /* 历史 - 银灰 */
-        .c2 { --glow-color: #3498db; animation-delay: 0.4s; } /* 生命 - 湛蓝 */
-        .c3 { --glow-color: #f1c40f; animation-delay: 0.6s; } /* 灵魂 - 鎏金 */
-
-        /* 悬停效果：光晕增强，卡片上浮 */
-        .glass-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 
-                0 20px 50px -12px rgba(0,0,0,0.15),
-                inset 0 0 20px rgba(255,255,255,0.8);
-            background: rgba(255, 255, 255, 0.9);
-            z-index: 5;
+        /* 初始状态：空的卡片（点击前） */
+        .card-front {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(52, 152, 219, 0.3);
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
         }
-        
-        .glass-card:hover::before {
-            opacity: 0.3; /* 悬停时光晕变亮 */
+
+        .card-front::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(52, 152, 219, 0.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .card-front::after {
+            content: '?';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: rgba(52, 152, 219, 0.2);
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* 翻转后的内容卡片 */
+        .card-back {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+            padding: 35px;
+            flex-direction: column;
+            text-align: center;
+            height: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+            display: flex;
+            opacity: 0;
+            transform: scale(0.8) rotateY(90deg);
+        }
+
+        /* 翻转状态 */
+        .flip-card.flipped .card-front {
+            opacity: 0;
+            transform: scale(0.8) rotateY(-90deg);
+        }
+
+        .flip-card.flipped .card-back {
+            opacity: 1;
+            transform: scale(1) rotateY(0deg);
+        }
+
+  
+        /* 卡片内容动画 */
+        .card-content {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* 图标区域：加个精致的圆底 */
         .icon-wrapper {
-            width: 70px;
-            height: 70px;
-            margin: 0 auto 25px;
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
             background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4));
-            box-shadow: 
+            box-shadow:
                 0 8px 20px -5px rgba(0,0,0,0.1),
                 inset 0 2px 5px rgba(255,255,255,1);
             position: relative;
             z-index: 1;
+            flex-shrink: 0;
         }
 
         .card-icon {
-            font-size: 2rem;
+            font-size: 1.8rem;
             color: var(--glow-color); /* 图标颜色跟随主题 */
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); /* 图标自带投影 */
         }
@@ -238,27 +283,33 @@
         /* 标题设计 */
         .card-title {
             font-family: 'Noto Serif SC', serif;
-            font-size: 1.4rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            margin-bottom: 15px;
+            margin-bottom: 8px;
             color: var(--primary-dark);
             position: relative;
             z-index: 1;
-            letter-spacing: 2px; /* 增加字间距 */
+            letter-spacing: 1px;
+            flex-shrink: 0;
         }
 
         /* 描述文字设计 */
         .card-desc {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: #555;
-            line-height: 1.8; /* 更舒展的行高 */
-            text-align: justify; /* 两端对齐更整齐 */
-            text-align-last: center; /* 最后一行居中 */
+            line-height: 1.5;
+            text-align: justify;
+            text-align-last: center;
             position: relative;
             z-index: 1;
             font-weight: 400;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            margin: 0;
         }
 
+  
         /* 动画定义优化 */
         @keyframes slideUpFade {
             from { opacity: 0; transform: translateY(40px); }
@@ -319,44 +370,83 @@
 
             <!-- 三个维度的解析卡片 -->
             <div class="dimension-cards">
-                
+
                 <!-- 卡片1：历史的厚度 -->
-                <div class="glass-card c1">
-                    <div class="icon-wrapper">
-                        <i class="fa-solid fa-landmark card-icon"></i>
+                <div class="flip-card" id="card1">
+                    <!-- 初始状态：空卡片 -->
+                    <div class="card-face card-front"></div>
+
+                    <!-- 翻转后的内容 -->
+                    <div class="card-face card-back" style="--glow-color: #7f8c8d;">
+                        <div class="card-content">
+                            <div class="icon-wrapper">
+                                <i class="fa-solid fa-landmark card-icon"></i>
+                            </div>
+                            <h3 class="card-title">承载历史</h3>
+                            <p class="card-desc">
+                                原坡是古老而厚重的，象征着苍凉的历史积淀。白鸽的飞翔，是在这幅静默的画卷中加入了流动的生机。
+                            </p>
+                        </div>
                     </div>
-                    <h3 class="card-title">承载历史</h3>
-                    <p class="card-desc">
-                        原坡是古老而厚重的，象征着苍凉的历史积淀。白鸽的飞翔，是在这幅静默的画卷中加入了流动的生机。
-                    </p>
                 </div>
 
                 <!-- 卡片2：生命的亮度 -->
-                <div class="glass-card c2">
-                    <div class="icon-wrapper">
-                        <i class="fa-solid fa-dove card-icon"></i>
+                <div class="flip-card" id="card2">
+                    <!-- 初始状态：空卡片 -->
+                    <div class="card-face card-front"></div>
+
+                    <!-- 翻转后的内容 -->
+                    <div class="card-face card-back" style="--glow-color: #3498db;">
+                        <div class="card-content">
+                            <div class="icon-wrapper">
+                                <i class="fa-solid fa-dove card-icon"></i>
+                            </div>
+                            <h3 class="card-title">生命本真</h3>
+                            <p class="card-desc">
+                                白鸽纯白、圣洁，代表了"自然的美才是真实的美"。它是对单调生活的一种救赎与点亮。
+                            </p>
+                        </div>
                     </div>
-                    <h3 class="card-title">生命本真</h3>
-                    <p class="card-desc">
-                        白鸽纯白、圣洁，代表了“自然的美才是真实的美”。它是对单调生活的一种救赎与点亮。
-                    </p>
                 </div>
 
                 <!-- 卡片3：精神的慰藉 -->
-                <div class="glass-card c3">
-                    <div class="icon-wrapper">
-                        <i class="fa-solid fa-pen-nib card-icon"></i>
+                <div class="flip-card" id="card3">
+                    <!-- 初始状态：空卡片 -->
+                    <div class="card-face card-front"></div>
+
+                    <!-- 翻转后的内容 -->
+                    <div class="card-face card-back" style="--glow-color: #f1c40f;">
+                        <div class="card-content">
+                            <div class="icon-wrapper">
+                                <i class="fa-solid fa-pen-nib card-icon"></i>
+                            </div>
+                            <h3 class="card-title">心灵投射</h3>
+                            <p class="card-desc">
+                                对于"我"而言，白鸽是精神堡垒。它让寂寞的写作生活充满了灵气，是作者情感的寄托与伙伴。
+                            </p>
+                        </div>
                     </div>
-                    <h3 class="card-title">心灵投射</h3>
-                    <p class="card-desc">
-                        对于“我”而言，白鸽是精神堡垒。它让寂寞的写作生活充满了灵气，是作者情感的寄托与伙伴。
-                    </p>
                 </div>
 
             </div>
 
+    
         </div>
     </div>
 
+  <script>
+        // 获取所有卡片
+        const cards = document.querySelectorAll('.flip-card');
+
+        // 为每个卡片添加点击事件
+        cards.forEach(card => {
+            // 为卡片的正面添加点击事件
+            const cardFront = card.querySelector('.card-front');
+            cardFront.addEventListener('click', () => {
+                // 切换翻转状态
+                card.classList.toggle('flipped');
+            });
+        });
+    </script>
 </body>
 </html>
