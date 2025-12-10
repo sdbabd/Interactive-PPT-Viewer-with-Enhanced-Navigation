@@ -185,8 +185,8 @@
 
         #start-overlay .visual-hint {
             position: absolute;
-            width: 15%;
-            height: 100px;
+            width: 10%;
+            height: 90%;
             top: 50%;
             transform: translateY(-50%);
             border: 2px dashed rgba(52, 152, 219, 0.5);
@@ -257,7 +257,7 @@
             </div>
             <div class="instruction-item">
                 <i class="fas fa-arrows-alt-h"></i>
-                键盘操作：使用方向键←→或空格键/回车键切换页面
+                键盘操作：使用方向键←→↑↓或空格键/回车键切换页面
             </div>
             <div class="instruction-item">
                 <i class="fas fa-menu"></i>
@@ -417,9 +417,9 @@
 
         // 监听键盘
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
                 nextPage();
-            } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace') {
                 prevPage();
             } else if (e.key === 'f' || e.key === 'F') {
                 toggleFullscreen();
