@@ -319,12 +319,123 @@
         .card-climax::before { background: var(--accent-gold); }
         .card-climax .emotion-word { color: var(--accent-gold); font-size: 1.4rem; }
 
+        /* 情感卡片遮罩层样式 */
+        .emotion-card {
+            position: relative;
+        }
+
+        .emotion-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(to top,
+                rgba(255, 255, 255, 1.0) 0%,
+                rgba(255, 255, 255, 1.0) 35%,
+                rgba(255, 255, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0.5) 70%,
+                rgba(255, 255, 255, 0.2) 85%,
+                rgba(255, 255, 255, 0.0) 100%);
+            border-radius: 0 0 10px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 8px;
+            cursor: pointer;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            z-index: 10;
+        }
+
+        /* 底部高潮区域遮罩层样式 */
+        .climax-container {
+            position: relative;
+        }
+
+        .climax-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(to top,
+                rgba(255, 248, 220, 0.95) 0%,
+                rgba(255, 248, 220, 0.95) 45%,
+                rgba(255, 248, 220, 0.7) 60%,
+                rgba(255, 248, 220, 0.4) 75%,
+                rgba(255, 248, 220, 0.15) 90%,
+                rgba(255, 248, 220, 0.0) 100%);
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 8px;
+            cursor: pointer;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            z-index: 10;
+        }
+
+        /* 按钮样式 */
+        .overlay-button {
+            background: rgba(52, 152, 219, 0.9);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: buttonPulse 2s infinite;
+        }
+
+        .climax-overlay .overlay-button {
+            background: rgba(225, 177, 44, 0.9);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .overlay-button:hover {
+            background: rgba(52, 152, 219, 1.0);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .climax-overlay .overlay-button:hover {
+            background: rgba(225, 177, 44, 1.0);
+        }
+
+        /* 遮罩层隐藏状态 */
+        .emotion-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .climax-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* 按钮脉冲动画 */
+        @keyframes buttonPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+
         /* 动画延迟设置 */
         .c1 { animation-delay: 0.2s; }
         .c2 { animation-delay: 0.4s; }
         .c3 { animation-delay: 0.6s; }
         .c4 { animation-delay: 0.8s; }
 
+        
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -370,6 +481,9 @@
                 
                 <!-- 卡片 1 -->
                 <div class="emotion-card c1">
+                    <div class="emotion-overlay">
+                        <div class="overlay-button">显示作者情感</div>
+                    </div>
                     <div class="card-header">
                         <span class="event-tag">阶段一</span>
                         <i class="fa-solid fa-comments card-icon"></i>
@@ -385,12 +499,15 @@
 
                 <!-- 卡片 2 -->
                 <div class="emotion-card c2">
+                    <div class="emotion-overlay">
+                        <div class="overlay-button">显示作者情感</div>
+                    </div>
                     <div class="card-header">
                         <span class="event-tag">阶段二</span>
                         <i class="fa-solid fa-basket-shopping card-icon"></i>
                     </div>
                     <div class="event-desc">
-                        老舅捉来一对老白鸽，“我”得到白鸽...
+                        老舅捉来一对老白鸽，"我"得到白鸽...
                     </div>
                     <div class="emotion-result">
                         <span class="emotion-label">作者情感：</span>
@@ -400,12 +517,15 @@
 
                 <!-- 卡片 3 -->
                 <div class="emotion-card c3">
+                    <div class="emotion-overlay">
+                        <div class="overlay-button">显示作者情感</div>
+                    </div>
                     <div class="card-header">
                         <span class="event-tag">阶段三</span>
                         <i class="fa-solid fa-hand-holding-heart card-icon"></i>
                     </div>
                     <div class="event-desc">
-                        “我”认真喂养，成为亲密伙伴...
+                        "我"认真喂养，成为亲密伙伴...
                     </div>
                     <div class="emotion-result">
                         <span class="emotion-label">作者情感：</span>
@@ -415,6 +535,9 @@
 
                 <!-- 卡片 4 -->
                 <div class="emotion-card c4">
+                    <div class="emotion-overlay">
+                        <div class="overlay-button">显示作者情感</div>
+                    </div>
                     <div class="card-header">
                         <span class="event-tag">阶段四</span>
                         <i class="fa-solid fa-egg card-icon"></i>
@@ -434,9 +557,12 @@
         <!-- 底部高潮区域（重构） -->
         <div class="climax-section">
             <div class="climax-container c4">
+                <div class="climax-overlay">
+                    <div class="overlay-button">显示作者情感</div>
+                </div>
                 <div class="climax-left">
                     <div class="climax-label">
-                        <i class="fa-solid fa-crown"></i> 高潮时刻
+                        <i class="fa-solid fa-crown"></i> 阶段五 - 高潮时刻
                     </div>
                     <div class="climax-content">
                         雏鸟终于长成，学会飞翔，"我"拍掌激励...
@@ -451,6 +577,44 @@
             </div>
         </div>
     </div>
+
+    <script>
+        // 等待页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有遮罩层（包括情感卡片和底部高潮区域）
+            const emotionOverlays = document.querySelectorAll('.emotion-overlay');
+            const climaxOverlay = document.querySelector('.climax-overlay');
+
+            // 为情感卡片遮罩层添加点击事件
+            emotionOverlays.forEach(function(overlay) {
+                overlay.addEventListener('click', function() {
+                    // 添加隐藏类来触发淡出动画
+                    this.classList.add('hidden');
+
+                    // 为显示的内容添加轻微动画效果
+                    const card = this.closest('.emotion-card');
+                    card.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        card.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+
+            // 为底部高潮区域遮罩层添加点击事件
+            if (climaxOverlay) {
+                climaxOverlay.addEventListener('click', function() {
+                    this.classList.add('hidden');
+
+                    // 为显示的内容添加轻微动画效果
+                    const climaxContainer = this.closest('.climax-container');
+                    climaxContainer.style.transform = 'scale(1.01)';
+                    setTimeout(() => {
+                        climaxContainer.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            }
+        });
+    </script>
 
 </body>
 </html>
