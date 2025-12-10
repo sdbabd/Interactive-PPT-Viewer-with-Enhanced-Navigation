@@ -295,6 +295,60 @@
             color: rgba(255, 255, 255, 0.95);
         }
 
+        /* --- 文本遮罩白色简约风格 --- */
+        .text-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            opacity: 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .text-mask:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .text-mask.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .text-reveal-hint {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .text-reveal-hint i {
+            margin-right: 8px;
+            color: var(--accent-blue);
+        }
+
+        /* 隐藏的引用文本 */
+        .insight-quote-box {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .insight-quote-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* 遮罩动画 */
         @keyframes slideDown {
             from {
@@ -386,33 +440,27 @@
             <!-- 右侧：寓意解读 -->
             <div class="insight-column">
                 <div class="insight-card">
-                    <!-- 标题遮罩 -->
-                    <div class="masked-element" style="margin-bottom: 30px;">
-                        <h3 class="insight-title">
-                            <i class="fa-solid fa-feather-pointed"></i> 白鸽的象征意义
-                        </h3>
-                        <div class="element-mask" id="titleMask">
-                            <button class="reveal-button" onclick="revealTitle()">
-                                <i class="fa-solid fa-eye"></i> 揭示标题
-                            </button>
-                        </div>
-                    </div>
+                    <!-- 标题 - 无遮罩 -->
+                    <h3 class="insight-title" style="margin-bottom: 30px;">
+                        <i class="fa-solid fa-feather-pointed"></i> 白鸽的象征意义
+                    </h3>
 
-                    <!-- 文本遮罩 -->
-                    <div class="masked-element">
+                    <!-- 文本遮罩 - 白色简约风格 -->
+                    <div class="masked-element" style="margin-bottom: 30px;">
                         <p class="insight-text">
                             白鸽不仅团结和睦，更具有<strong>高洁的品质</strong>。
                             <br><br>
                             对于正困于寂寞的作者而言，白鸽带来了心灵的<strong>温情与圣洁</strong>。当他凝视白色幼鸽时，感受到的是一种<span class="insight-highlight">神圣而纯洁的生命本真之美</span>。
                         </p>
-                        <div class="element-mask" id="textMask">
-                            <button class="reveal-button" onclick="revealText()">
-                                <i class="fa-solid fa-book-open"></i> 查看解读
-                            </button>
+                        <div class="text-mask" id="textMask" onclick="revealText()">
+                            <div class="text-reveal-hint">
+                                <i class="fa-solid fa-lock-open"></i> 点击查看解读
+                            </div>
                         </div>
                     </div>
 
-                    <div class="insight-quote-box">
+                    <!-- 隐藏的引用文本 -->
+                    <div class="insight-quote-box" id="quoteBox">
                         <p>"自然的美才是真实的美，是最有力量、最震撼人心的美。"</p>
                     </div>
                 </div>
@@ -422,26 +470,23 @@
     </div>
 
     <script>
-        function revealTitle() {
-            const titleMask = document.getElementById('titleMask');
-            titleMask.classList.add('hidden');
-        }
-
         function revealText() {
+            // 移除文本遮罩
             const textMask = document.getElementById('textMask');
             textMask.classList.add('hidden');
+
+            // 显示引用文本，带延迟效果
+            setTimeout(() => {
+                const quoteBox = document.getElementById('quoteBox');
+                quoteBox.classList.add('show');
+            }, 300);
         }
 
         // 键盘快捷键支持
         document.addEventListener('keydown', function(e) {
-            if (e.key === '1') {
-                revealTitle();
-            } else if (e.key === '2') {
-                revealText();
-            } else if (e.key === ' ' || e.key === 'Enter') {
+            if (e.key === ' ' || e.key === 'Enter' || e.key === '1') {
                 e.preventDefault();
-                revealTitle();
-                setTimeout(revealText, 300);
+                revealText();
             }
         });
     </script>
