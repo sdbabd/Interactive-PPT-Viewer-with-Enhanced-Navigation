@@ -237,6 +237,80 @@
             line-height: 1.6;
         }
 
+        /* --- 元素遮罩样式 --- */
+        .masked-element {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .element-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.95) 0%, rgba(155, 89, 182, 0.95) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            opacity: 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .element-mask.hidden {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        .reveal-button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Noto Serif SC', serif;
+            backdrop-filter: blur(8px);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .reveal-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .reveal-button i {
+            margin-right: 8px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* 遮罩动画 */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .element-mask {
+            animation: slideDown 0.6s ease-out;
+        }
+
         /* 动画 */
         .d1 { animation-delay: 0.1s; }
         .d2 { animation-delay: 0.2s; }
@@ -312,24 +386,65 @@
             <!-- 右侧：寓意解读 -->
             <div class="insight-column">
                 <div class="insight-card">
-                    <h3 class="insight-title">
-                        <i class="fa-solid fa-feather-pointed"></i> 白鸽的象征意义
-                    </h3>
-                    
-                    <p class="insight-text">
-                        白鸽不仅团结和睦，更具有<strong>高洁的品质</strong>。
-                        <br><br>
-                        对于正困于寂寞的作者而言，白鸽带来了心灵的<strong>温情与圣洁</strong>。当他凝视白色幼鸽时，感受到的是一种<span class="insight-highlight">神圣而纯洁的生命本真之美</span>。
-                    </p>
-                    
+                    <!-- 标题遮罩 -->
+                    <div class="masked-element" style="margin-bottom: 30px;">
+                        <h3 class="insight-title">
+                            <i class="fa-solid fa-feather-pointed"></i> 白鸽的象征意义
+                        </h3>
+                        <div class="element-mask" id="titleMask">
+                            <button class="reveal-button" onclick="revealTitle()">
+                                <i class="fa-solid fa-eye"></i> 揭示标题
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 文本遮罩 -->
+                    <div class="masked-element">
+                        <p class="insight-text">
+                            白鸽不仅团结和睦，更具有<strong>高洁的品质</strong>。
+                            <br><br>
+                            对于正困于寂寞的作者而言，白鸽带来了心灵的<strong>温情与圣洁</strong>。当他凝视白色幼鸽时，感受到的是一种<span class="insight-highlight">神圣而纯洁的生命本真之美</span>。
+                        </p>
+                        <div class="element-mask" id="textMask">
+                            <button class="reveal-button" onclick="revealText()">
+                                <i class="fa-solid fa-book-open"></i> 查看解读
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="insight-quote-box">
-                        <p>“自然的美才是真实的美，是最有力量、最震撼人心的美。”</p>
+                        <p>"自然的美才是真实的美，是最有力量、最震撼人心的美。"</p>
                     </div>
                 </div>
             </div>
 
         </div>
     </div>
+
+    <script>
+        function revealTitle() {
+            const titleMask = document.getElementById('titleMask');
+            titleMask.classList.add('hidden');
+        }
+
+        function revealText() {
+            const textMask = document.getElementById('textMask');
+            textMask.classList.add('hidden');
+        }
+
+        // 键盘快捷键支持
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '1') {
+                revealTitle();
+            } else if (e.key === '2') {
+                revealText();
+            } else if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                revealTitle();
+                setTimeout(revealText, 300);
+            }
+        });
+    </script>
 
 </body>
 </html>
