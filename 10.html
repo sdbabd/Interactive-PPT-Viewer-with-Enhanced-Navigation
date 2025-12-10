@@ -3,26 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的白鸽 - 生命观解读</title>
+    <title>我的白鸽 - 生命观</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700;900&family=Ma+Shan+Zheng&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700;900&family=Ma+Shan+Zheng&family=Long+Cang&display=swap');
 
-        /* --- 核心变量 (保持一致) --- */
+        /* --- 核心变量 (保持风格一致性) --- */
         :root {
             --primary-dark: #2c3e50;
-            --accent-blue: #3498db;
-            --accent-earth: #795548; /* 深褐色代表精神块垒/原坡 */
-            --accent-green: #27ae60; /* 新增：代表绿色的原坡/生机 */
-            --accent-gold: #f1c40f;
-            --paper-bg: #fdfdfd;
-            --bg-texture: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            --secondary-grey: #7f8c8d;
+            --accent-blue: #2980b9; /* 更深邃的蓝 */
+            --accent-earth: #8d6e63;
+            --accent-gold: #d4af37;
+            --paper-bg: #fcfcfc;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: #1e1e1e;
+            background-color: #1a1a1a;
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -31,225 +30,248 @@
             overflow: hidden;
         }
 
-        /* --- PPT 容器 4:3 --- */
+        /* --- PPT 容器 --- */
         .slide-container {
             width: 1024px;
             height: 768px;
             background-color: var(--paper-bg);
-            background-image: var(--bg-texture);
+            /* 叠加更细腻的纸纹 */
+            background-image: url('https://www.transparenttextures.com/patterns/rice-paper-2.png');
             position: relative;
             overflow: hidden;
-            box-shadow: 0 0 60px rgba(0,0,0,0.6);
-            display: flex;
-            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
         }
 
-        /* --- 顶部导航 --- */
-        .top-nav {
-            padding: 30px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            background: rgba(255,255,255,0.6);
-            backdrop-filter: blur(5px);
+        /* --- 背景意境层 --- */
+        .bg-art {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* 水墨山坡 (左下角) */
+        .ink-mountain {
+            position: absolute;
+            bottom: -50px;
+            left: -100px;
+            width: 800px;
+            height: 600px;
+            background-image: url('https://images.unsplash.com/photo-1516575334481-f85287c2c81d?q=80&w=1500&auto=format&fit=crop'); /* 抽象山水 */
+            background-size: cover;
+            mask-image: radial-gradient(circle at bottom left, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at bottom left, black 30%, transparent 70%);
+            opacity: 0.15;
+            filter: grayscale(100%);
+        }
+
+        /* 顶部导航 (极简悬浮式) */
+        .top-label {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            font-size: 0.9rem;
+            color: var(--secondary-grey);
+            letter-spacing: 2px;
+            border-left: 3px solid var(--accent-earth);
+            padding-left: 12px;
             z-index: 20;
         }
 
-        .nav-title {
-            font-size: 1.3rem;
-            color: var(--primary-dark);
-            font-weight: 700;
-        }
-        .nav-title i { color: var(--accent-earth); margin-right: 8px; }
-
-        .nav-step {
-            font-family: 'Ma Shan Zheng', cursive;
-            font-size: 1.8rem;
-            color: var(--primary-dark);
-            opacity: 0.6;
+        /* --- 主内容布局 --- */
+        .layout-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
         }
 
-        /* --- 背景装饰 --- */
-        .bg-symbol {
+        /* 1. 右侧悬浮面板：链接材料 (竖排排版) */
+        .ref-panel {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 30rem;
-            color: rgba(0,0,0,0.02);
+            right: 60px;
+            top: 100px;
+            bottom: 80px;
+            width: 240px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border-left: 1px solid rgba(0,0,0,0.05);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.02);
+            animation: slideInRight 1s ease-out backwards;
+        }
+
+        .ref-title {
+            writing-mode: vertical-rl;
+            font-size: 1.1rem;
+            color: var(--accent-earth);
+            letter-spacing: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
             font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .ref-line {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--accent-earth), transparent);
+            margin-bottom: 30px;
+        }
+
+        .ref-content {
+            font-size: 0.85rem;
+            line-height: 2;
+            color: #555;
+            text-align: justify;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .highlight-ref {
+            color: var(--primary-dark);
+            font-weight: bold;
+            border-bottom: 1px dashed var(--accent-earth);
+        }
+
+        /* 2. 左侧核心解读区 */
+        .main-content {
+            flex: 1;
+            margin-right: 320px; /* 避开右侧面板 */
+            padding: 100px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 标题组 */
+        .title-group {
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .big-title {
+            font-size: 3.5rem;
+            color: var(--primary-dark);
+            font-weight: 900;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+        }
+
+        .sub-title {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            font-style: italic;
+            font-family: 'Long Cang', cursive;
+        }
+
+        /* 金色贯穿线 */
+        .gold-thread {
+            position: absolute;
+            left: -60px; /* 延伸到屏幕外 */
+            top: 80px;
+            width: 600px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        /* 双重奏展示 */
+        .duet-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .duet-item {
+            flex: 1;
+            position: relative;
+            padding-left: 20px;
+            opacity: 0;
+            animation: fadeUp 1s ease-out forwards;
+        }
+        
+        .d1 { animation-delay: 0.3s; }
+        .d2 { animation-delay: 0.6s; }
+
+        .duet-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            bottom: 5px;
+            width: 3px;
+            background: #ddd;
+        }
+
+        .duet-item.earth::before { background: var(--accent-earth); }
+        .duet-item.sky::before { background: var(--accent-blue); }
+
+        .duet-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .earth .duet-label { color: var(--accent-earth); }
+        .sky .duet-label { color: var(--accent-blue); }
+
+        .duet-text {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* 终极结论印章 */
+        .conclusion-seal {
+            align-self: flex-start;
+            border: 1px solid var(--accent-gold);
+            background: linear-gradient(to right, rgba(255,255,255,0.8), rgba(253, 246, 227, 0.5));
+            padding: 20px 40px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+            animation: zoomIn 1s ease-out 0.9s backwards;
+        }
+
+        .seal-text {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        /* 装饰：飞鸟 */
+        .bird-deco {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            font-size: 8rem;
+            color: rgba(41, 128, 185, 0.03);
+            transform: rotate(-10deg);
             z-index: 0;
             pointer-events: none;
         }
 
-        /* --- 主内容布局 --- */
-        .content-split {
-            flex: 1;
-            display: flex;
-            padding: 40px 60px;
-            gap: 40px;
-            z-index: 10;
+        /* 动画 */
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
-
-        /* 左侧：链接材料 (文献卡) */
-        .link-column {
-            flex: 0.8;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .quote-card {
-            background: #fff;
-            border-top: 5px solid var(--accent-earth);
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            position: relative;
-            border-radius: 0 0 8px 8px;
-            animation: slideUp 0.8s ease-out backwards;
-        }
-
-        .quote-card::before {
-            content: '链接材料';
-            position: absolute;
-            top: -15px;
-            left: 20px;
-            background: var(--accent-earth);
-            color: #fff;
-            padding: 4px 12px;
-            font-size: 0.8rem;
-            border-radius: 4px;
-        }
-
-        .quote-text {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            color: #555;
-            text-align: justify;
-            margin-bottom: 20px;
-        }
-
-        .highlight-earth {
-            color: var(--accent-earth);
-            font-weight: bold;
-            background: rgba(121, 85, 72, 0.1);
-            padding: 0 4px;
-        }
-
-        .quote-source {
-            font-size: 0.85rem;
-            color: #999;
-            text-align: right;
-            border-top: 1px dashed #eee;
-            padding-top: 10px;
-            font-style: italic;
-        }
-
-        /* 右侧：解读分析 (图解) */
-        .analysis-column {
-            flex: 1.2;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-left: 20px;
-        }
-
-        /* 双元素对比组 */
-        .dual-elements {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .element-box {
-            flex: 1;
-            background: rgba(255,255,255,0.8);
-            border: 1px solid #eee;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            transition: transform 0.3s;
-            animation: fadeIn 1s ease-out backwards;
-        }
-        
-        .element-box:hover { transform: translateY(-5px); }
-
-        .e-left { border-bottom: 4px solid var(--accent-green); animation-delay: 0.3s; }
-        .e-right { border-bottom: 4px solid var(--accent-blue); animation-delay: 0.6s; }
-
-        .icon-circle {
-            width: 50px;
-            height: 50px;
-            margin: 0 auto 15px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            color: #fff;
-        }
-
-        .e-left .icon-circle { background: var(--accent-green); }
-        .e-right .icon-circle { background: var(--accent-blue); }
-
-        .box-title { font-weight: bold; margin-bottom: 10px; color: var(--primary-dark); }
-        .box-desc { font-size: 0.9rem; color: #666; line-height: 1.4; }
-
-        /* 融合结论 */
-        .fusion-result {
-            background: linear-gradient(135deg, #fff 0%, #fefcf5 100%);
-            border: 1px solid var(--accent-gold);
-            border-radius: 12px;
-            padding: 25px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            box-shadow: 0 5px 20px rgba(241, 196, 15, 0.1);
-            animation: zoomIn 0.8s ease-out 0.9s backwards;
-        }
-
-        .result-text {
-            flex: 1;
-        }
-        
-        .main-concept {
-            font-size: 1.5rem;
-            color: var(--primary-dark);
-            font-weight: bold;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .tag-pill {
-            font-size: 0.8rem;
-            background: var(--accent-gold);
-            color: #fff;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: normal;
-        }
-
-        .concept-desc {
-            font-size: 1rem;
-            color: #555;
-            line-height: 1.5;
-        }
-
-        /* 动画定义 */
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes fadeUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         @keyframes zoomIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
 
     </style>
@@ -257,74 +279,82 @@
 <body>
 
     <div class="slide-container">
-        <!-- 背景大字 -->
-        <div class="bg-symbol">共生</div>
+        <!-- 背景层 -->
+        <div class="bg-art">
+            <div class="ink-mountain"></div>
+        </div>
+        
+        <!-- 装饰大图标 -->
+        <i class="fa-solid fa-dove bird-deco"></i>
 
-        <!-- 顶部导航 -->
-        <nav class="top-nav">
-            <div class="nav-title">
-                <i class="fa-solid fa-link"></i> 活动九：拓展阅读
-            </div>
-            <div class="nav-step">探究生命观</div>
-        </nav>
+        <!-- 顶部标签 -->
+        <div class="top-label">
+            拓展阅读 · 生命观解读
+        </div>
 
-        <div class="content-split">
+        <div class="layout-wrapper">
             
-            <!-- 左侧：评论材料 -->
-            <section class="link-column">
-                <div class="quote-card">
-                    <p class="quote-text">
-                        <i class="fa-solid fa-quote-left" style="color:#ddd; margin-right:5px;"></i>
-                        陈忠实更偏爱于歌赞乡情与乡景……他用经历过苦难的目光打量着曾经给他无数生活体验的原坡。
-                        <br><br>
-                        因为这些东西承载着他的成长与记忆……是他的<span class="highlight-earth">精神块垒</span>，是他对生活的再度体验的思想凝铸。
-                    </p>
-                    <div class="quote-source">
-                        —— 韩伟《“生命的真实”与“心灵的悸动”》
+            <!-- 左侧：核心解读区 -->
+            <section class="main-content">
+                
+                <!-- 标题 -->
+                <div class="title-group">
+                    <h1 class="big-title">
+                        和谐共生
+                        <span style="font-size: 1.5rem; color: #bbb; font-weight: 300;">Harmony</span>
+                    </h1>
+                    <div class="sub-title">“自然的本真”与“心灵的宁静”</div>
+                    <div class="gold-thread"></div>
+                </div>
+
+                <!-- 双重奏内容 -->
+                <div class="duet-container">
+                    
+                    <!-- 1. 原坡 -->
+                    <div class="duet-item earth d1">
+                        <span class="duet-label">01 / 原坡 The Land</span>
+                        <p class="duet-text">
+                            承载着作者的生命记忆。<br>
+                            绿色的原坡不仅是风景，<br>更是<strong>精神的块垒</strong>。
+                        </p>
+                    </div>
+
+                    <!-- 2. 白鸽 -->
+                    <div class="duet-item sky d2">
+                        <span class="duet-label">02 / 白鸽 The Life</span>
+                        <p class="duet-text">
+                            见证成长的美好生命。<br>
+                            飞翔的姿态唤醒了<br><strong>自然的生机</strong>。
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- 结论 -->
+                <div class="conclusion-seal">
+                    <i class="fa-solid fa-seedling" style="color: var(--accent-green); font-size: 1.5rem;"></i>
+                    <div class="seal-text">
+                        心灵在“自然之美”中获得沉醉与满足
                     </div>
                 </div>
+
             </section>
 
-            <!-- 右侧：解读分析 -->
-            <section class="analysis-column">
-                
-                <!-- 1. 元素拆解 -->
-                <div class="dual-elements">
-                    <!-- 元素：原坡 -->
-                    <div class="element-box e-left">
-                        <div class="icon-circle"><i class="fa-solid fa-mountain-sun"></i></div>
-                        <h4 class="box-title">绿色的原坡</h4>
-                        <p class="box-desc">
-                            承载着作者的<br>
-                            <strong>生命记忆</strong>与历史
-                        </p>
-                    </div>
-                    
-                    <!-- 元素：白鸽 -->
-                    <div class="element-box e-right">
-                        <div class="icon-circle"><i class="fa-solid fa-dove"></i></div>
-                        <h4 class="box-title">飞翔的白鸽</h4>
-                        <p class="box-desc">
-                            见证成长、充满生机的<br>
-                            <strong>美好生命</strong>
-                        </p>
-                    </div>
+            <!-- 右侧：链接材料 (竖排侧边栏) -->
+            <section class="ref-panel">
+                <div class="ref-title">名家评论</div>
+                <div class="ref-line"></div>
+                <div class="ref-content">
+                    <p>
+                        陈忠实更偏爱于歌赞乡情与乡景……
+                        <br><br>
+                        他用他经历过苦难的目光打量着曾经给他无数生活体验的原坡。
+                        <br><br>
+                        这些融入他散文的东西，是他生命的<span class="highlight-ref">精神块垒</span>，是他对生活的再度体验的思想凝铸。
+                        <br><br>
+                        <span style="font-size:0.75rem; color:#999; display:block; margin-top:10px;">—— 韩伟《“生命的真实”与“心灵的悸动”》</span>
+                    </p>
                 </div>
-
-                <!-- 2. 融合结论 -->
-                <div class="fusion-result">
-                    <i class="fa-solid fa-yin-yang fa-spin" style="font-size: 2.5rem; color: #bdc3c7; animation-duration: 10s;"></i>
-                    <div class="result-text">
-                        <div class="main-concept">
-                            和谐共生 <span class="tag-pill">核心生命观</span>
-                        </div>
-                        <p class="concept-desc">
-                            当“自然之美”与“本真之美”交融，作者的心灵获得了宁静与满足。<br>
-                            <strong>这是一场人与自然、生命与土地的深情对话。</strong>
-                        </p>
-                    </div>
-                </div>
-
             </section>
 
         </div>

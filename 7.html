@@ -6,7 +6,7 @@
     <title>我的白鸽 - 题目解读</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Ma+Shan+Zheng&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Ma+Shan+Zheng&family=Long+Cang&display=swap');
 
         /* --- 核心变量 (保持一致) --- */
         :root {
@@ -31,7 +31,7 @@
             overflow: hidden;
         }
 
-        /* --- PPT 容器 4:3 --- */
+        /* --- PPT 容器 --- */
         .slide-container {
             width: 1024px;
             height: 768px;
@@ -44,7 +44,7 @@
             flex-direction: column;
         }
 
-        /* --- 顶部导航 --- */
+        /* --- 顶部导航 (保持不变) --- */
         .top-nav {
             padding: 30px 50px;
             display: flex;
@@ -64,187 +64,235 @@
         .nav-title i { color: var(--accent-blue); margin-right: 8px; }
 
         .nav-step {
-            font-family: 'Ma Shan Zheng', cursive;
+            font-family: 'Long Cang', cursive;
             font-size: 1.8rem;
             color: var(--text-grey);
-            opacity: 0.7;
+            opacity: 0.8;
         }
 
         /* --- 主内容布局 --- */
-        .content-grid {
+        .main-content {
             flex: 1;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 50px;
-            padding: 50px 70px;
-            align-items: center;
+            display: flex;
+            padding: 40px 70px;
+            gap: 80px; /* 增加间距 */
+            position: relative;
+            z-index: 10;
         }
 
-        /* 左侧：互动过程 (Step Cards) */
-        .process-section {
+        /* --- 左侧：保持您喜欢的概念解构 --- */
+        .concept-area {
+            flex: 0.8;
             display: flex;
             flex-direction: column;
-            gap: 25px;
+            justify-content: center;
             position: relative;
         }
 
-        /* 连接线 */
-        .process-section::before {
-            content: '';
-            position: absolute;
-            left: 24px;
-            top: 20px;
-            bottom: 20px;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent-blue), #ddd);
-            z-index: 0;
+        .hero-title {
+            font-size: 5.5rem;
+            font-family: 'Ma Shan Zheng', cursive;
+            color: var(--primary-dark);
+            line-height: 1;
+            margin-bottom: 30px;
+            position: relative;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.05);
         }
 
-        .step-card {
-            background: #fff;
-            padding: 20px 25px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
+        .hero-title .highlight {
+            color: var(--accent-red);
             position: relative;
             z-index: 1;
-            transform: translateX(-20px);
-            opacity: 0;
-            animation: slideInLeft 0.8s ease-out forwards;
-            border: 1px solid transparent;
-            transition: all 0.3s;
+        }
+        
+        /* 红色墨迹圈 */
+        .ink-circle {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 140px;
+            height: 140px;
+            border: 3px solid rgba(192, 57, 43, 0.4);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            z-index: 0;
+            animation: morph 6s ease-in-out infinite;
         }
 
-        .step-card:hover {
-            border-color: var(--accent-blue);
-            transform: translateX(-15px);
+        .definition-box {
+            border-left: 3px solid var(--accent-blue);
+            padding-left: 25px;
+            margin-top: 20px;
         }
 
-        .s1 { animation-delay: 0.2s; }
-        .s2 { animation-delay: 0.5s; }
-        .s3 { animation-delay: 0.8s; }
+        .def-label {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            display: block;
+        }
 
-        .step-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(52, 152, 219, 0.1);
-            color: var(--accent-blue);
-            border-radius: 50%;
+        .def-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #555;
+            text-align: justify;
+        }
+
+        .def-text b {
+            color: var(--primary-dark);
+            font-weight: bold;
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.2) 50%, transparent 50%);
+        }
+
+        /* 印章 */
+        .seal-mark {
+            margin-top: 40px;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--accent-red);
+            color: var(--accent-red);
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5rem;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.2rem;
-            flex-shrink: 0;
-            border: 2px solid #fff;
+            border-radius: 8px;
+            opacity: 0.8;
+            transform: rotate(-5deg);
         }
 
-        .step-content h4 {
-            font-size: 1.1rem;
+        /* --- 右侧：重构为“流动的叙事线” (无框设计) --- */
+        .timeline-area {
+            flex: 1.2;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 20px;
+        }
+
+        /* 贯穿的细线 */
+        .timeline-line {
+            position: absolute;
+            left: 55px; /* 调整线条位置，穿过圆心 */
+            top: 10%;
+            bottom: 10%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, #ccc, transparent);
+            z-index: 0;
+        }
+
+        /* 单个叙事节点 */
+        .story-node {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: slideLeftFade 0.8s ease-out forwards;
+        }
+        
+        .sn-1 { animation-delay: 0.2s; }
+        .sn-2 { animation-delay: 0.5s; }
+        .sn-3 { animation-delay: 0.8s; }
+
+        .story-node:last-child { margin-bottom: 0; }
+
+        /* 视觉容器 (圆) */
+        .node-visual {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* 悬停微交互 */
+        .story-node:hover .node-visual {
+            transform: scale(1.1);
+            color: #fff;
+            background: var(--accent-blue);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+            border-color: transparent;
+        }
+        
+        /* 特殊颜色 */
+        .story-node.gold:hover .node-visual { background: var(--accent-gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+
+        /* 文字内容 */
+        .node-content {
+            flex: 1;
+            margin-left: 30px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(0,0,0,0.05); /* 极细的分隔线代替边框 */
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .node-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .node-title {
+            font-size: 1.2rem;
+            font-weight: bold;
             color: var(--primary-dark);
             margin-bottom: 5px;
         }
 
-        .step-content p {
-            font-size: 0.9rem;
+        .node-desc {
+            font-size: 0.95rem;
             color: #666;
-            line-height: 1.5;
         }
 
-        /* 右侧：解读标题 (Focus Area) */
-        .focus-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px dashed var(--accent-gold);
-            padding: 40px;
-            border-radius: 12px;
-            position: relative;
-            animation: fadeIn 1.5s ease-out 1s backwards;
-        }
-
-        .big-title {
-            font-size: 3.5rem;
+        /* 竖排情感词 (点睛之笔) */
+        .node-emotion {
+            writing-mode: vertical-rl;
             font-family: 'Ma Shan Zheng', cursive;
-            color: var(--primary-dark);
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 0 rgba(255,255,255,1);
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+            letter-spacing: 5px;
+            height: 60px;
+            opacity: 0.6;
+            transition: opacity 0.3s;
         }
         
-        .big-title span {
-            color: var(--accent-red); /* 强调“我的” */
-            position: relative;
-        }
-        
-        /* 强调点 */
-        .big-title span::after {
-            content: '•';
+        .story-node:hover .node-emotion { opacity: 1; transform: scale(1.1); }
+        .gold .node-emotion { color: var(--accent-gold); }
+
+        /* 背景装饰字 */
+        .bg-watermark {
             position: absolute;
-            bottom: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--accent-red);
-            font-size: 1.5rem;
+            right: 0;
+            bottom: 0;
+            font-size: 8rem;
+            font-family: 'Long Cang', cursive;
+            color: rgba(0,0,0,0.02);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .analysis-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #2c3e50;
-            text-align: justify;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        /* 动画 */
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
         }
-
-        .keyword-box {
-            margin-top: 20px;
-            display: flex;
-            gap: 15px;
-        }
-
-        .keyword {
-            font-size: 0.9rem;
-            padding: 5px 15px;
-            border-radius: 20px;
-            background: rgba(192, 57, 43, 0.1);
-            color: var(--accent-red);
-            font-weight: bold;
-        }
-
-        /* 装饰：印章 */
-        .stamp {
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            width: 80px;
-            height: 80px;
-            border: 3px solid var(--accent-red);
-            border-radius: 8px;
-            color: var(--accent-red);
-            font-family: 'Ma Shan Zheng', cursive;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            transform: rotate(15deg);
-            opacity: 0.8;
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
-        }
-
-        /* 动画定义 */
-        @keyframes slideInLeft {
-            from { opacity: 0; transform: translateX(-40px); }
+        @keyframes slideLeftFade {
+            from { opacity: 0; transform: translateX(30px); }
             to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
     </style>
@@ -252,77 +300,88 @@
 <body>
 
     <div class="slide-container">
+        
+        <!-- 背景水印 -->
+        <div class="bg-watermark">归属</div>
+
         <!-- 顶部导航 -->
         <nav class="top-nav">
             <div class="nav-title">
                 <i class="fa-solid fa-magnifying-glass-chart"></i> 活动六：解读题目
             </div>
-            <div class="nav-step">深层情感</div>
+            <div class="nav-step">题目的深意</div>
         </nav>
 
-        <div class="content-grid">
+        <div class="main-content">
             
-            <!-- 左侧：相处过程 -->
-            <section class="process-section">
-                <!-- 步骤 1 -->
-                <div class="step-card s1">
-                    <div class="step-icon">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                    </div>
-                    <div class="step-content">
-                        <h4>建立信任</h4>
-                        <p>精心喂养老白鸽，从陌生到熟悉，逐渐成为亲密的伙伴。</p>
-                    </div>
+            <!-- 左侧：保留您喜欢的概念解构 -->
+            <section class="concept-area">
+                <div class="hero-title">
+                    <span class="highlight">我的
+                        <div class="ink-circle"></div>
+                    </span>
+                    <p> 白鸽</p>
                 </div>
 
-                <!-- 步骤 2 -->
-                <div class="step-card s2">
-                    <div class="step-icon">
-                        <i class="fa-solid fa-child-reaching"></i>
-                    </div>
-                    <div class="step-content">
-                        <h4>呵护成长</h4>
-                        <p>悉心照顾初生丑陋的小鸽，激励胆怯的幼鸽试飞，为它们的成长而感动。</p>
-                    </div>
-                </div>
-
-                <!-- 步骤 3 -->
-                <div class="step-card s3">
-                    <div class="step-icon">
-                        <i class="fa-solid fa-mountain-sun"></i>
-                    </div>
-                    <div class="step-content">
-                        <h4>相伴故土</h4>
-                        <p>看着自己喂养的两代白鸽，飞翔在家乡的山川原坡之上。</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 右侧：解读“我的” -->
-            <section class="focus-section">
-                <!-- 印章装饰 -->
-                <div class="stamp">亲密<br>关系</div>
-
-                <!-- 核心标题展示 -->
-                <h1 class="big-title"><span>我的</span>白鸽</h1>
-                
-                <!-- 解析文本 -->
-                <div class="analysis-text">
-                    <p>
-                        “我的”不仅仅是所有权的表达，更是一种情感的归属。
-                        <br><br>
-                        在日复一日的喂养与陪伴中，作者与两代白鸽建立了深厚的<strong>亲密关系</strong>。看到它们飞翔，作者忍不住用亲昵的口吻称呼它们，内心充满了：
+                <div class="definition-box">
+                    <span class="def-label">Definition</span>
+                    <p class="def-text">
+                        “我的”不仅是所有权，更是<b>情感的归属</b>。<br>
+                        它是一段从陌生到亲密，从呵护到守望的生命旅程。
                     </p>
                 </div>
-
-                <!-- 情感关键词 -->
-                <div class="keyword-box">
-                    <span class="keyword"><i class="fa-regular fa-face-smile"></i> 幸福</span>
-                    <span class="keyword"><i class="fa-solid fa-medal"></i> 自豪</span>
-                    <span class="keyword"><i class="fa-solid fa-heart"></i> 亲昵</span>
-                </div>
+                
+                <div class="seal-mark">情之<br>所系</div>
             </section>
 
+            <!-- 右侧：重构后的流动叙事 (无框设计) -->
+            <section class="timeline-area">
+                <!-- 贯穿线 -->
+                <div class="timeline-line"></div>
+
+                <!-- 节点 1 -->
+                <div class="story-node sn-1">
+                    <div class="node-visual">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="node-content">
+                        <div class="node-text-group">
+                            <span class="node-title">建立信任</span>
+                            <span class="node-desc">精心喂养，从陌生到亲密伙伴</span>
+                        </div>
+                        <div class="node-emotion">亲昵</div>
+                    </div>
+                </div>
+
+                <!-- 节点 2 -->
+                <div class="story-node sn-2">
+                    <div class="node-visual">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <div class="node-content">
+                        <div class="node-text-group">
+                            <span class="node-title">悉心呵护</span>
+                            <span class="node-desc">照料丑陋幼鸽，激励其勇敢试飞</span>
+                        </div>
+                        <div class="node-emotion">感动</div>
+                    </div>
+                </div>
+
+                <!-- 节点 3 (金色升华) -->
+                <div class="story-node gold sn-3">
+                    <div class="node-visual">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                    </div>
+                    <div class="node-content" style="border-bottom: none;">
+                        <div class="node-text-group">
+                            <span class="node-title" style="color:var(--accent-gold)">相伴故土</span>
+                            <span class="node-desc">见证两代白鸽飞翔在山川之上</span>
+                        </div>
+                        <div class="node-emotion">自豪</div>
+                    </div>
+                </div>
+
+            </section>
         </div>
     </div>
 
