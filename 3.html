@@ -143,26 +143,96 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             grid-template-rows: repeat(2, 1fr);
-            gap: 20px;
-            overflow: hidden;
-            /* 禁止滚动 */
+            gap: 15px;
+            /* 移除 overflow:hidden 以便调试，正式版加上防止溢出 */
+            overflow: hidden; 
+            padding-bottom: 10px;
         }
 
-        /* 底部高潮卡片区域 */
+        /* 底部高潮区域（重设计） */
         .climax-section {
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 0px 60px;
+            width: 100%;
+            padding: 0px 60px 20px 60px;
             z-index: 10;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
         }
 
+        .climax-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to right, rgba(241, 196, 15, 0.1), rgba(255, 255, 255, 0.6));
+
+            padding: 15px 25px;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+            animation: slideInUp 0.8s ease-out backwards;
+        }
+
+        .climax-left {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .climax-label {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .climax-content {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .climax-emotions {
+            font-family: "KaiTi", serif;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .climax-right {
+            text-align: right;
+            max-width: 40%;
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-left: 1px solid rgba(0,0,0,0.1);
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .climax-right::before {
+            content: '\201C';
+            font-size: 3rem;
+            color: rgba(241, 196, 15, 0.2);
+            position: absolute;
+            top: -15px;
+            left: 5px;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* 卡片样式 */
         .emotion-card {
             background: var(--card-bg);
-            border-radius: 12px;
-            padding: 25px;
+            border-radius: 10px; /*稍微减小圆角*/
+            padding: 12px 15px; /* 进一步减小内边距 */
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             border: 1px solid rgba(0,0,0,0.05);
             transition: all 0.3s ease;
@@ -175,12 +245,13 @@
             /* 禁止单个卡片滚动 */
             overflow-y: hidden;
             overflow-x: hidden;
+            min-height: 0; 
         }
 
         /* 卡片悬停效果 */
         .emotion-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.15);
+            transform: translateY(-3px); /* 减小悬停位移 */
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.15);
             border-color: var(--accent-blue);
         }
 
@@ -198,38 +269,39 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 8px; /* 减小间距 */
         }
 
         .event-tag {
-            font-size: 0.85rem;
+            font-size: 0.8rem; /* 稍微减小字体 */
             background: #ecf0f1;
-            padding: 4px 10px;
+            padding: 3px 8px;
             border-radius: 4px;
             color: var(--text-grey);
             font-weight: bold;
         }
 
         .card-icon {
-            font-size: 1.5rem;
+            font-size: 1.2rem; /* 减小图标 */
             color: var(--accent-blue);
             opacity: 0.8;
         }
 
         .event-desc {
-            font-size: 1rem;
+            font-size: 1.8rem; /* 稍微减小字体 */
             color: var(--primary-dark);
-            margin-bottom: 15px;
+            margin-bottom: 8px; /* 减小间距 */
             font-weight: 600;
+            line-height: 1.4;
         }
 
         .emotion-result {
             margin-top: auto;
             border-top: 1px dashed #eee;
-            padding-top: 12px;
+            padding-top: 8px; /* 减小间距 */
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .emotion-label {
@@ -359,24 +431,23 @@
             </section>
         </div>
 
-        <!-- 底部高潮卡片 -->
+        <!-- 底部高潮区域（重构） -->
         <div class="climax-section">
-            <div class="emotion-card card-climax c4">
-                <div class="card-header">
-                    <span class="event-tag" style="background:#f1c40f; color:#fff;">高潮时刻</span>
-                    <i class="fa-solid fa-dove card-icon" style="color: var(--accent-gold);"></i>
+            <div class="climax-container c4">
+                <div class="climax-left">
+                    <div class="climax-label">
+                        <i class="fa-solid fa-crown"></i> 高潮时刻
+                    </div>
+                    <div class="climax-content">
+                        雏鸟终于长成，学会飞翔，"我"拍掌激励...
+                    </div>
+                    <div class="climax-emotions">
+                        深深震颤 · 自豪 · 陶醉
+                    </div>
                 </div>
-                <div class="event-desc" style="font-size: 1.1rem;">
-                    雏鸟终于长成，学会飞翔，"我"拍掌激励...
-                </div>
-                <div class="emotion-result">
-                    <span class="emotion-label">核心情感：</span>
-                    <span class="emotion-word">深深震颤、自豪、陶醉</span>
-                </div>
-                <!-- 引用一句原文增强文学性 -->
-                <p style="margin-top:10px; font-size:0.9rem; color:#7f8c8d; font-style:italic;">
+                <div class="climax-right">
                     "自然的美才是真实的美，是最有力量的美，最震憾人心的美。"
-                </p>
+                </div>
             </div>
         </div>
     </div>

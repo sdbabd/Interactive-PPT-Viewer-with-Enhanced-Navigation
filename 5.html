@@ -139,61 +139,138 @@
         /* 三个维度的卡片容器 */
         .dimension-cards {
             display: flex;
-            gap: 30px;
+            gap: 40px; /* 增加间距 */
             width: 100%;
             justify-content: center;
+            padding: 0 20px;
         }
 
-        /* 磨砂玻璃卡片 */
+        /* 升级版：微光琉璃卡片 */
         .glass-card {
             flex: 1;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            border-top: 4px solid var(--accent-blue);
-            padding: 30px 20px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            position: relative;
+            background: rgba(255, 255, 255, 0.75); /* 稍微降低不透明度 */
+            backdrop-filter: blur(20px) saturate(180%); /* 增强磨砂和色彩饱和 */
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px; /* 更圆润的倒角 */
+            padding: 40px 30px;
             text-align: center;
-            transform: translateY(30px);
+            overflow: hidden; /* 用于裁剪内部光晕 */
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 
+                0 10px 40px -10px rgba(0,0,0,0.1),
+                inset 0 0 0 1px rgba(255,255,255,0.5); /* 内发光 */
+            
+            /* 初始状态：轻微上浮 */
+            transform: translateY(20px);
             opacity: 0;
-            animation: slideUp 0.8s ease-out forwards;
-            transition: all 0.3s;
+            animation: slideUpFade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
         }
 
-        /* 不同的顶部颜色区分 */
-        .c1 { border-top-color: #95a5a6; animation-delay: 0.3s; } /* 历史 - 灰 */
-        .c2 { border-top-color: #3498db; animation-delay: 0.6s; } /* 生命 - 蓝 */
-        .c3 { border-top-color: #e1b12c; animation-delay: 0.9s; } /* 灵魂 - 金 */
+        /* 内部光晕装饰 - 使用伪元素创造弥散光 */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, var(--glow-color), transparent 60%);
+            opacity: 0.15; /* 极淡的光晕 */
+            z-index: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        /* 底部强调光条 */
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--glow-color), transparent);
+            opacity: 0.6;
+        }
 
+        /* 定义各卡片的主题色变量 */
+        .c1 { --glow-color: #7f8c8d; animation-delay: 0.2s; } /* 历史 - 银灰 */
+        .c2 { --glow-color: #3498db; animation-delay: 0.4s; } /* 生命 - 湛蓝 */
+        .c3 { --glow-color: #f1c40f; animation-delay: 0.6s; } /* 灵魂 - 鎏金 */
+
+        /* 悬停效果：光晕增强，卡片上浮 */
         .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            background: #fff;
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 50px -12px rgba(0,0,0,0.15),
+                inset 0 0 20px rgba(255,255,255,0.8);
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 5;
+        }
+        
+        .glass-card:hover::before {
+            opacity: 0.3; /* 悬停时光晕变亮 */
+        }
+
+        /* 图标区域：加个精致的圆底 */
+        .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4));
+            box-shadow: 
+                0 8px 20px -5px rgba(0,0,0,0.1),
+                inset 0 2px 5px rgba(255,255,255,1);
+            position: relative;
+            z-index: 1;
         }
 
         .card-icon {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: var(--primary-dark);
-            opacity: 0.8;
+            font-size: 2rem;
+            color: var(--glow-color); /* 图标颜色跟随主题 */
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); /* 图标自带投影 */
         }
 
+        /* 标题设计 */
         .card-title {
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
             margin-bottom: 15px;
             color: var(--primary-dark);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px; /* 增加字间距 */
         }
 
+        /* 描述文字设计 */
         .card-desc {
             font-size: 0.95rem;
-            color: #666;
-            line-height: 1.6;
-            text-align: left;
+            color: #555;
+            line-height: 1.8; /* 更舒展的行高 */
+            text-align: justify; /* 两端对齐更整齐 */
+            text-align-last: center; /* 最后一行居中 */
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
         }
 
-        /* 装饰：飘动的白鸽 (复用第一页元素，保持呼应) */
+        /* 动画定义优化 */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 装饰：飘动的白鸽 */
         .floating-feather {
             position: absolute;
             top: 20%;
@@ -203,15 +280,6 @@
             animation: float 6s ease-in-out infinite;
         }
 
-        /* 动画定义 */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
         @keyframes float {
             0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-20px) rotate(10deg); }
@@ -254,7 +322,9 @@
                 
                 <!-- 卡片1：历史的厚度 -->
                 <div class="glass-card c1">
-                    <i class="fa-solid fa-landmark card-icon" style="color:#95a5a6;"></i>
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-landmark card-icon"></i>
+                    </div>
                     <h3 class="card-title">承载历史</h3>
                     <p class="card-desc">
                         原坡是古老而厚重的，象征着苍凉的历史积淀。白鸽的飞翔，是在这幅静默的画卷中加入了流动的生机。
@@ -263,7 +333,9 @@
 
                 <!-- 卡片2：生命的亮度 -->
                 <div class="glass-card c2">
-                    <i class="fa-solid fa-dove card-icon" style="color:#3498db;"></i>
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-dove card-icon"></i>
+                    </div>
                     <h3 class="card-title">生命本真</h3>
                     <p class="card-desc">
                         白鸽纯白、圣洁，代表了“自然的美才是真实的美”。它是对单调生活的一种救赎与点亮。
@@ -272,7 +344,9 @@
 
                 <!-- 卡片3：精神的慰藉 -->
                 <div class="glass-card c3">
-                    <i class="fa-solid fa-pen-nib card-icon" style="color:#e1b12c;"></i>
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-pen-nib card-icon"></i>
+                    </div>
                     <h3 class="card-title">心灵投射</h3>
                     <p class="card-desc">
                         对于“我”而言，白鸽是精神堡垒。它让寂寞的写作生活充满了灵气，是作者情感的寄托与伙伴。
