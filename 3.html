@@ -144,8 +144,8 @@
             grid-template-columns: repeat(2, 1fr);
             grid-template-rows: repeat(2, 1fr);
             gap: 20px;
-            overflow-y: auto;
-            padding-right: 10px; /* 滚动条预留 */
+            overflow: hidden;
+            /* 禁止滚动 */
         }
 
         /* 卡片样式 */
@@ -162,6 +162,9 @@
             flex-direction: column;
             justify-content: space-between;
             animation: fadeInUp 0.6s ease-out backwards;
+            /* 禁止单个卡片滚动 */
+            overflow-y: hidden;
+            overflow-x: hidden;
         }
 
         /* 卡片悬停效果 */
