@@ -185,7 +185,7 @@
 
         #start-overlay .visual-hint {
             position: absolute;
-            width: 10%;
+            width: 5%;
             height: 90%;
             top: 50%;
             transform: translateY(-50%);
@@ -233,7 +233,7 @@
             position: absolute;
             top: 0;
             height: 100%;
-            width: 15%; /* 左右各15%区域用于点击翻页 */
+            width: 5%; /* 左右各5%区域用于点击翻页 */
             z-index: 500;
             cursor: pointer;
         }
@@ -253,7 +253,7 @@
         <div class="instructions">
             <div class="instruction-item">
                 <i class="fas fa-hand-pointer"></i>
-                左右点击切换：屏幕左侧15%区域点击上一页，右侧15%区域点击下一页
+                左右点击切换：屏幕左侧5%区域点击上一页，右侧5%区域点击下一页
             </div>
             <div class="instruction-item">
                 <i class="fas fa-arrows-alt-h"></i>
@@ -333,6 +333,9 @@
         // 监听 iframe 加载完成，淡入显示
         iframe.onload = function() {
             iframe.classList.remove('fade-out');
+            // 确保iframe不会获得焦点
+            iframe.contentWindow.blur();
+            document.body.focus();
         };
         
         // 初始化页面
@@ -415,8 +418,24 @@
             stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
         }
 
-        // 监听键盘
+        // 监听键盘，使用捕获阶段确保在iframe之前处理
         document.addEventListener('keydown', (e) => {
+            // 如果还在开始界面，任何翻页键都会开始播放
+            if (overlay.style.display !== 'none' && overlay.style.opacity !== '0') {
+                if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', ' ', 'Enter'].includes(e.key)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    startPresentation();
+                    return;
+                }
+            }
+
+            // 阻止默认行为，避免iframe内的键盘事件干扰
+            if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', ' ', 'Enter', 'Backspace', 'f', 'F'].includes(e.key)) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
                 nextPage();
             } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace') {
@@ -424,13 +443,20 @@
             } else if (e.key === 'f' || e.key === 'F') {
                 toggleFullscreen();
             }
-        });
+        }, true); // 使用捕获阶段
 
         // 监听窗口大小改变
         window.addEventListener('resize', resizeStage);
         
         // 初始一次缩放计算
         resizeStage();
+
+        // 定期确保焦点在主文档上，避免iframe捕获键盘事件
+        setInterval(() => {
+            if (document.activeElement === iframe || document.activeElement === iframe.contentWindow) {
+                document.body.focus();
+            }
+        }, 1000);
         
     </script>
 </body>
